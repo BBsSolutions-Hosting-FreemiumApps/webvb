@@ -1,0 +1,281 @@
+/**
+ * AgendaView — chronologische dagenlijst met sticky dagkoppen.
+ *
+ * Layout: de kaart vult de beschikbare hoogte; alleen `.agenda-view__scroll`
+ * scrollt, zodat de dagkoppen daarin kunnen blijven plakken (`position: sticky`
+ * werkt ten opzichte van die scrollcontainer en wordt begrensd door de `<li>`
+ * van de dag, precies zoals bedoeld).
+ *
+ * `--agenda-time-col` is de breedte van de tijdkolom in de rij-chips
+ * (EventChip.css, `.event-chip--row .event-chip__time`). De herhalingsregel
+ * onder een rij lijnt daarmee uit onder de titel. Onder 35rem (560px) schuift
+ * die tijdkolom boven de titel; dat wordt hier binnen `.agenda-view`
+ * overschreven, zonder EventChip.css aan te raken.
+ *
+ * Alleen tokens uit styles/tokens.css. Categoriekleuren zitten in EventChip en
+ * komen uit het datamodel.
+ */
+
+.agenda-view {
+  /* Gelijk aan .event-chip--row .event-chip__time { width: 6.5rem }. */
+  --agenda-time-col: 6.5rem;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================ Samenvatting */
+
+.agenda-view__summary {
+  flex: none;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================ Scrollgebied */
+
+.agenda-view__scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ================================================================= Dagkop */
+
+.agenda-view__day-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-sunken);
+}
+
+/* Tweede en volgende dag krijgen wat lucht boven de kop. */
+.agenda-view__day + .agenda-view__day .agenda-view__day-head {
+  border-top: 1px solid var(--border);
+}
+
+/* Vandaag: een warme balk links. De tekst "Vandaag" draagt de betekenis. */
+.agenda-view__day--today .agenda-view__day-head {
+  box-shadow: inset 3px 0 0 var(--today);
+}
+
+/* Geselecteerde dag: zachte accentvulling, plus aria-current="date". */
+.agenda-view__day--selected .agenda-view__day-head {
+  background-color: var(--accent-soft);
+}
+
+.agenda-view__day--selected.agenda-view__day--today .agenda-view__day-head {
+  box-shadow: inset 3px 0 0 var(--today);
+}
+
+.agenda-view__day-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.agenda-view__day-date {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.agenda-view__day-date::first-letter {
+  text-transform: uppercase;
+}
+
+.agenda-view__day-relative {
+  flex: none;
+  padding: 0.0625rem var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.agenda-view__day-relative--today {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.agenda-view__day-count {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.agenda-view__day-add {
+  flex: none;
+  width: 1.875rem;
+  min-width: 1.875rem;
+  height: 1.875rem;
+  min-height: 1.875rem;
+}
+
+/* ============================================================ Evenementen */
+
+.agenda-view__events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.agenda-view__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Lijnt uit onder de titel van de rij-chip: 4px accentrand + padding +
+   tijdkolom + gap. */
+.agenda-view__repeat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-top: var(--space-1);
+  padding-left: calc(var(--agenda-time-col) + var(--space-3) + var(--space-3) + 4px);
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.agenda-view__repeat-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  opacity: 0.8;
+}
+
+/* ============================================================= Lege staat */
+
+.agenda-view__empty-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.agenda-view__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.agenda-view__illustration {
+  width: 5.5rem;
+  height: 5.5rem;
+  color: var(--text-subtle);
+}
+
+.agenda-view__empty-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.agenda-view__empty-text {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+/* ========================================================== Smal scherm == */
+
+/* Onder 560px schuift de tijd boven de titel; de categorie blijft op de
+   tijdregel staan, rechts uitgelijnd. */
+@media (max-width: 35rem) {
+  .agenda-view__summary {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .agenda-view__day-head {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .agenda-view__events {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .agenda-view .event-chip--row {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .agenda-view .event-chip--row .event-chip__time {
+    order: 1;
+    width: auto;
+  }
+
+  .agenda-view .event-chip--row .event-chip__category {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .agenda-view .event-chip--row .event-chip__body {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .agenda-view__repeat {
+    padding-left: calc(var(--space-3) + 4px);
+    white-space: normal;
+  }
+
+  .agenda-view__empty-wrap {
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .agenda-view__empty {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+/* Bij zeer smalle schermen (360px) mag de dagkop over twee regels. */
+@media (max-width: 24rem) {
+  .agenda-view__day-heading {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .agenda-view__day-count {
+    font-size: var(--text-xs);
+  }
+}

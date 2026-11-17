@@ -1,0 +1,339 @@
+/**
+ * Kopbalk — sticky bovenaan, met een subtiele rand en --bg-elevated.
+ *
+ * Breekpunten:
+ *   >= 900px  één rij: titel + navigatie + periodekop links, gereedschap rechts
+ *   <  900px  twee rijen; de zichtbare knoplabels worden visueel verborgen
+ *             (.sr-only-gedrag) en de knoppen krimpen tot icoonformaat
+ *   <  560px  het zoekveld krijgt de volle breedte op een eigen rij
+ *
+ * Er worden uitsluitend tokens uit styles/tokens.css gebruikt.
+ */
+
+.calendar-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+}
+
+.calendar-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Iconen schalen mee met de tekst; zonder expliciete maat zou een inline-SVG
+   zonder width/height op het standaardformaat van 300x150 uitkomen. */
+.calendar-header svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ---------------------------------------------------------- Rij 1: titel - */
+
+.calendar-header__bar {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.calendar-header__brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.calendar-header__brand svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}
+
+.calendar-header__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------- Navigatie - */
+
+.calendar-header__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Periodekop; aria-live, dus de tekst wisselt bij elke navigatie. */
+.calendar-header__heading {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+/* --------------------------------------------------- Rij 2: gereedschap - */
+
+.calendar-header__tools {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Aantal zoekresultaten. Leeg zonder zoekopdracht: dan neemt het geen ruimte
+   in, maar het element blijft in de DOM staan zodat de aria-live-regio
+   daadwerkelijk wordt voorgelezen zodra er tekst in komt. */
+.calendar-header__count {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------- Zoekveld - */
+
+.calendar-header__search {
+  flex: 0 1 20rem;
+  min-width: 10rem;
+}
+
+.calendar-header__search-field {
+  position: relative;
+  display: block;
+}
+
+.calendar-header__search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  display: flex;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-subtle);
+}
+
+.calendar-header__search-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.calendar-header__search-input.input {
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+  text-overflow: ellipsis;
+}
+
+/* De eigen wisknop vervangt de ingebouwde kruisjes van de browser. */
+.calendar-header__search-input.input::-webkit-search-cancel-button,
+.calendar-header__search-input.input::-webkit-search-decoration {
+  appearance: none;
+  display: none;
+}
+
+.calendar-header__search-clear.btn {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  width: 1.75rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0;
+  transform: translateY(-50%);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.calendar-header__search-clear.btn:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.calendar-header__search-clear.btn-icon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ------------------------------------------------------ Weergaveschakelaar */
+
+.calendar-header__views {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-sunken);
+}
+
+.calendar-header__view-tab.btn {
+  min-height: 1.875rem;
+  padding: var(--space-1) var(--space-3);
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.calendar-header__view-tab.btn:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: transparent;
+  color: var(--text);
+}
+
+/* De actieve weergave draagt haar staat niet alleen via kleur: de knop komt
+   omhoog als "pil" en krijgt vet lettertype, naast aria-selected. */
+.calendar-header__view-tab.btn[aria-selected='true'] {
+  border-color: var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.calendar-header__view-tab.btn[aria-selected='true']:hover:not(:disabled) {
+  background-color: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- Acties - */
+
+.calendar-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* De verborgen bestandkiezer wordt door de importknop aangestuurd. */
+.calendar-header__file {
+  display: none;
+}
+
+/* ==================================================== Breekpunt 900px ==== */
+
+@media (max-width: 900px) {
+  /* Twee rijen: titelbalk boven, gereedschap eronder. */
+  .calendar-header__bar,
+  .calendar-header__tools {
+    flex-basis: 100%;
+  }
+
+  .calendar-header__tools {
+    justify-content: space-between;
+  }
+
+  .calendar-header__search {
+    flex: 1 1 12rem;
+  }
+
+  /* Alleen iconen: de labels blijven wel beschikbaar voor schermlezers. */
+  .calendar-header__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* De tabs houden juist hun tekst en laten het (decoratieve) icoon vallen —
+     'Maand', 'Week' en 'Agenda' zijn korter en duidelijker dan een pictogram. */
+  .calendar-header__view-tab svg {
+    display: none;
+  }
+
+  /* Knoppen met een verborgen label krijgen icoonformaat. */
+  .calendar-header__collapsible.btn {
+    gap: 0;
+    width: 2.25rem;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+  }
+}
+
+/* ==================================================== Breekpunt 560px ==== */
+
+@media (max-width: 560px) {
+  .calendar-header__inner {
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  /* De app-titel blijft als <h1> in de documentstructuur staan, maar maakt op
+     smalle schermen ruimte vrij voor de navigatie en de periodekop. */
+  .calendar-header__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .calendar-header__bar {
+    gap: var(--space-2);
+  }
+
+  .calendar-header__heading {
+    font-size: var(--text-base);
+  }
+
+  /* Zoekveld over de volle breedte op een eigen rij, met het resultaataantal
+     er direct onder. */
+  .calendar-header__search {
+    order: -2;
+    flex: 1 0 100%;
+  }
+
+  .calendar-header__count {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  /* Zonder zoekopdracht mag de (lege) live-regio geen eigen rij opeisen. Hij
+     blijft wel in de DOM en in de renderboom: een regio die pas verschijnt op
+     het moment dat de tekst er in komt, wordt niet betrouwbaar voorgelezen.
+     Een :empty-selector kan niet: de regio bevat altijd twee (soms lege)
+     spans — de zichtbare tekst en de vertraagde aankondiging. */
+  .calendar-header__count--empty {
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .calendar-header__view-tab.btn {
+    padding: var(--space-1) var(--space-2);
+  }
+}
