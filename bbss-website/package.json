@@ -1,0 +1,15 @@
+{
+  "name": "bbss-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Website van BenBuilds Solutions: statische, snelle site met pakketcalculator (NL + EN).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "serve": "python3 -m http.server 4173 --directory site"
+  }
+}
