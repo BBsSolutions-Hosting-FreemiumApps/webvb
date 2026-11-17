@@ -1,13 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 
-import { renderPage } from '../src/render/page.js';
-import { catalog } from '../src/content/catalog.js';
-import { copy } from '../src/content/copy.js';
-import { faq } from '../src/content/faq.js';
+import { renderPage } from '../site/assets/js/render/page.js';
 
-const pages = { nl: renderPage('nl', { year: 2026 }), en: renderPage('en', { year: 2026 }) };
+const content = JSON.parse(readFileSync(new URL('../inhoud.json', import.meta.url), 'utf8'));
+const { catalog, copy } = content;
+const faq = (lang) => content.faq[lang];
+
+const pages = { nl: renderPage(content, 'nl', { year: 2026 }), en: renderPage(content, 'en', { year: 2026 }) };
 
 const ids = (doc) => [...doc.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -71,13 +72,33 @@ for (const [lang, doc] of Object.entries(pages)) {
   });
 }
 
-test('de gebouwde bestanden in site/ zijn bijgewerkt', async () => {
-  for (const [lang, file] of [
-    ['nl', 'site/index.html'],
-    ['en', 'site/en/index.html'],
-  ]) {
-    const onDisk = await readFile(new URL(`../${file}`, import.meta.url), 'utf8');
-    const fresh = renderPage(lang, { year: Number(onDisk.match(/© (\d{4})/)[1]) });
-    assert.equal(onDisk, fresh, `${file} is verouderd: draai npm run build`);
-  }
+test('het voorbeeld voor de editor: geen intro, geen doorsturen, assets via de hoofdmap', () => {
+  const doc = renderPage(content, 'nl', { year: 2026, preview: true, root: '../' });
+  assert.match(doc, /<html lang="nl"[^>]* data-preview>/);
+  assert.doesNotMatch(doc, /is-intro/);
+  assert.doesNotMatch(doc, /location\.replace/);
+  assert.match(doc, /href="\.\.\/assets\/css\/site\.css"/);
+  const data = JSON.parse(doc.match(/<script type="application\/json" id="bbs-data">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data.preview, true);
+});
+
+test('?edit=true op de publieke pagina stuurt door naar de editor', () => {
+  assert.match(pages.nl, /location\.replace\('bewerk\/'\)/);
+  assert.match(pages.en, /location\.replace\('\.\.\/bewerk\/'\)/);
+});
+
+test('stijl uit de inhoud: kleurthema, weergave en eigen logo', () => {
+  const styled = structuredClone(content);
+  styled.style = { accent: 'ocean', mode: 'light', logo: 'data:image/png;base64,iVBORw0KGgo=' };
+  const doc = renderPage(styled, 'nl', { year: 2026 });
+  assert.match(doc, /<html lang="nl" data-theme="light" data-accent="ocean"/);
+  assert.match(doc, /<img class="brand__mark brand__mark--image" src="data:image\/png;base64,iVBORw0KGgo=" alt="">/);
+  assert.match(doc, /getItem\('bbs-mode'\)\|\|'light'/);
+});
+
+test('de bedrijfsnaam uit de inhoud staat in kop en voet', () => {
+  const renamed = structuredClone(content);
+  renamed.site.name = 'Voorbeeld Webdiensten BV';
+  const doc = renderPage(renamed, 'nl', { year: 2026 });
+  assert.equal((doc.match(/<span class="brand__name">Voorbeeld <span class="brand__suffix">Webdiensten BV<\/span><\/span>/g) ?? []).length, 2);
 });

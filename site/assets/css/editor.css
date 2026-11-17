@@ -1,0 +1,520 @@
+/* Editor op /bewerk/. Bouwt voort op site.css (kleuren, lettertype, knoppen
+   en velden), zodat de editor en de site er als één geheel uitzien. */
+
+.ed-body {
+  min-height: 100dvh;
+}
+
+.ed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+@media (min-width: 64rem) {
+  .ed {
+    grid-template-columns: minmax(24rem, 32rem) minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.ed__loading {
+  padding: 2rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Linkerkolom ---------- */
+
+.ed__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+@media (min-width: 64rem) {
+  .ed__side {
+    height: 100dvh;
+    min-height: 0;
+    border-right: 1px solid var(--line);
+  }
+}
+
+.ed__head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.ed__title {
+  margin-right: auto;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  font-stretch: 110%;
+}
+
+.ed__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ed-lang {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.ed-lang__btn {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ed-lang__btn[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ed__tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.ed__tab {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ed__tab:hover {
+  color: var(--ink);
+  background: var(--bg-inset);
+}
+
+.ed__tab[aria-selected='true'] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
+.ed__notice:empty {
+  display: none;
+}
+
+.ed__notice {
+  padding: 0.75rem 1rem 0;
+}
+
+.ed-notice {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.65rem 0.65rem 0.9rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--bg-raised);
+  font-size: 0.9375rem;
+}
+
+.ed-notice p {
+  padding-top: 0.35rem;
+}
+
+.ed-notice .tool {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  font-size: 1.25rem;
+}
+
+.ed-notice--success {
+  border-color: var(--mint);
+  background: var(--mint-wash);
+}
+
+.ed-notice--warn,
+.ed-notice--error {
+  border-color: var(--danger-ink);
+  background: color-mix(in oklab, var(--danger-ink) 9%, var(--bg-raised));
+}
+
+.ed__panel {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 1.75rem;
+  padding: 1.25rem 1rem 2.5rem;
+  overflow-y: auto;
+}
+
+.ed__panel:focus {
+  outline: none;
+}
+
+/* ---------- Velden ---------- */
+
+.ed-group {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ed-group__title {
+  font-size: 1.125rem;
+  font-weight: 760;
+  font-stretch: 106%;
+}
+
+.ed-hint {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.ed code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: var(--bg-inset);
+  font-size: 0.85em;
+}
+
+.ed-badge {
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  font-size: 0.6875rem;
+  font-weight: 750;
+  vertical-align: 0.1em;
+}
+
+.ed-fieldset {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ed-fieldset legend {
+  margin-bottom: 0.4rem;
+}
+
+.ed-money {
+  position: relative;
+}
+
+.ed-money > span {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  color: var(--ink-muted);
+  transform: translateY(-50%);
+}
+
+.ed-money .field__input {
+  padding-left: 2rem;
+}
+
+.ed-number {
+  max-width: 10rem;
+}
+
+select.field__input {
+  appearance: auto;
+}
+
+.ed-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.ed-check input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--accent);
+}
+
+.ed-advanced {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+.ed-advanced > summary,
+.ed-item > summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ed-advanced[open] > summary,
+.ed-item[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.ed-advanced__body,
+.ed-item__body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.9rem;
+}
+
+.ed-list {
+  gap: 0.6rem;
+}
+
+.ed-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--bg-raised);
+}
+
+.ed-item__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ed-danger {
+  color: var(--danger-ink);
+}
+
+.ed-add {
+  justify-self: start;
+}
+
+.ed-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+}
+
+.ed-logo img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  object-fit: contain;
+}
+
+.ed-logo__none {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.ed-file {
+  position: relative;
+}
+
+.ed-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ed-file:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Voet: status en acties ---------- */
+
+.ed__foot {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+
+.ed__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ed-status__line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.ed-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.ed-dot.is-changed {
+  background: var(--star);
+}
+
+.ed-problems {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.ed-problems summary {
+  color: var(--danger-ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ed-problems ul {
+  max-height: 9rem;
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  overflow: auto;
+}
+
+.ed-problems .btn-link {
+  min-height: 0;
+  padding: 0.15rem 0;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+
+.ed-help {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.ed-help summary {
+  color: var(--accent-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ed-help ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+/* ---------- Voorbeeld ---------- */
+
+.ed__preview {
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-inset);
+}
+
+.ed__preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.ed__preview-bar .btn-link {
+  min-height: 2.25rem;
+}
+
+.ed__preview-close {
+  margin-left: auto;
+}
+
+.ed__frame {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ed__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg);
+}
+
+.ed__frame[data-device='phone'] {
+  padding: 1rem;
+}
+
+.ed__frame[data-device='phone'] iframe {
+  width: 390px;
+  max-width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.ed__preview-error {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--danger-ink);
+  color: var(--danger-ink);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 64rem) {
+  .ed__preview {
+    display: flex;
+  }
+  .ed__preview-toggle,
+  .ed__preview-close {
+    display: none;
+  }
+}
+
+/* Telefoon: het voorbeeld opent schermvullend. */
+.ed--preview-open .ed__preview {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+}
+
+@media (max-width: 63.99rem) {
+  .ed__preview-bar .ed-lang {
+    display: none;
+  }
+}

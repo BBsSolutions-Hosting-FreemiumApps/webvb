@@ -477,6 +477,13 @@ html:not(.js) .js-only {
   flex: none;
 }
 
+/* Eigen logo uit de editor */
+.brand__mark--image {
+  width: auto;
+  max-width: 6rem;
+  object-fit: contain;
+}
+
 .brand__suffix {
   color: var(--ink-muted);
   font-weight: 500;

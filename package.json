@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Website van BenBuilds Solutions: statische, snelle site met pakketcalculator (NL + EN).",
+  "description": "Website van BenBuilds Solutions met pakketcalculator (NL + EN) en een editor op /bewerk/.",
   "engines": {
     "node": ">=20"
   },

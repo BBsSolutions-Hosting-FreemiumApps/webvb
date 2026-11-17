@@ -1,14 +1,13 @@
-// Bouwt de complete HTML-pagina voor één taal. Alle inhoud staat al in de
-// HTML (goed voor Google en snel zichtbaar); JavaScript voegt alleen de
-// interactie toe.
+// Bouwt de complete HTML-pagina voor één taal uit de inhoud (inhoud.json).
+// Alle inhoud staat al in de HTML (goed voor Google en snel zichtbaar);
+// JavaScript voegt alleen de interactie toe.
+//
+// Draait zowel bij het bouwen (Node) als in de editor (browser), zodat het
+// voorbeeld in de editor precies de echte pagina is.
 
-import { site } from '../content/site.js';
-import { catalog, defaultSelection } from '../content/catalog.js';
-import { copy } from '../content/copy.js';
-import { faq } from '../content/faq.js';
-import { calculateQuote } from '../../site/assets/js/quote.js';
-import { formatMoney } from '../../site/assets/js/money.js';
-import { drawingMarkup, breakdownMarkup } from '../../site/assets/js/drawing.js';
+import { calculateQuote } from '../quote.js';
+import { formatMoney } from '../money.js';
+import { drawingMarkup, breakdownMarkup } from '../drawing.js';
 import { html, raw, fill, fillHtml, jsonForScript } from './html.js';
 import { icon, starIcon, whatsappIcon, brandMark } from './icons.js';
 
@@ -18,13 +17,25 @@ const ACCENTS = ['midnight', 'emerald', 'ocean', 'amber'];
 export const pagePath = (lang) => (lang === 'nl' ? '' : `${lang}/`);
 
 /**
+ * @param {object} content de inhoud uit inhoud.json
  * @param {'nl'|'en'} lang
- * @param {{ year?: number }} [options]
+ * @param {{ year?: number, preview?: boolean, root?: string }} [options]
+ *   preview: voor het voorbeeld in de editor (geen intro-animatie, formulier
+ *   verstuurt niets, instellingen van bezoekers tellen niet mee).
+ *   root: pad naar de hoofdmap van de site vanaf de pagina.
  */
-export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
+export function renderPage(content, lang, { year = new Date().getFullYear(), preview = false, root: rootPath } = {}) {
+  const { site, style, catalog, copy } = content;
+  const { defaultSelection } = catalog;
   const t = copy[lang];
   const other = lang === 'nl' ? 'en' : 'nl';
-  const root = lang === 'nl' ? '' : '../';
+  const root = rootPath ?? (lang === 'nl' ? '' : '../');
+  const accent = ACCENTS.includes(style.accent) ? style.accent : 'midnight';
+  const mode = ['dark', 'light', 'system'].includes(style.mode) ? style.mode : 'dark';
+  const [brandFirst, ...brandRest] = site.name.trim().split(/\s+/);
+  const brandName = html`<span class="brand__name">${brandFirst}${brandRest.length ? html` <span class="brand__suffix">${brandRest.join(' ')}</span>` : ''}</span>`;
+  const mark = () =>
+    style.logo ? html`<img class="brand__mark brand__mark--image" src="${style.logo}" alt="">` : brandMark();
   const money = (cents, trim = false) => formatMoney(cents, lang, { trim });
   const cap = money(site.priceCap, true);
   const lowestPackage = catalog.packages.filter((p) => p.price > 0).reduce((a, b) => (a.price < b.price ? a : b));
@@ -35,7 +46,11 @@ export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
   const pageUrl = (l) => `${site.url}/${pagePath(l)}`;
 
   const defaultQuote = calculateQuote(defaultSelection, catalog, site.priceCap);
-  const faqItems = faq(lang);
+  const faqValues = {
+    cap,
+    lowest: money(Math.min(...catalog.modules.map((m) => m.price))),
+  };
+  const faqItems = content.faq[lang].map(({ q, a }) => ({ q: fill(q, faqValues), a: fill(a, faqValues) }));
 
   // ---------- Kop ----------
   const navLinks = SECTIONS.map((id) => html`<li><a href="#${id}">${t.nav[id]}</a></li>`);
@@ -44,8 +59,8 @@ export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
 <header class="masthead">
   <div class="container masthead__inner">
     <a class="brand" href="#top" aria-label="${t.header.home}">
-      ${brandMark()}
-      <span class="brand__name">BenBuilds <span class="brand__suffix">Solutions</span></span>
+      ${mark()}
+      ${brandName}
     </a>
     <nav class="masthead__nav" aria-label="${t.header.primaryNav}">
       <ul class="masthead__links" role="list">${navLinks}</ul>
@@ -68,7 +83,7 @@ export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
   // ---------- Hero ----------
   const heroDrawing = raw(
     drawingMarkup(defaultQuote, catalog, lang, t.drawing, {
-      intro: true,
+      intro: !preview,
       ghosts: [
         { id: 'ghost-reviews', label: t.hero.ghosts.reviews, units: 1 },
         { id: 'ghost-whatsapp', label: t.hero.ghosts.whatsapp, units: 4 },
@@ -354,7 +369,7 @@ export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <a class="brand" href="#top" aria-label="${t.header.home}">${brandMark()}<span class="brand__name">BenBuilds <span class="brand__suffix">Solutions</span></span></a>
+      <a class="brand" href="#top" aria-label="${t.header.home}">${mark()}${brandName}</a>
       <p class="footer__tagline">${site.tagline[lang]}</p>
     </div>
     <nav class="footer__nav" aria-labelledby="footer-nav-title">
@@ -445,6 +460,8 @@ export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
   const strip = ({ desc, features, tagline, ...rest }) => rest;
   const clientData = {
     lang,
+    preview,
+    style: { accent, mode },
     cap: site.priceCap,
     whatsapp: site.whatsapp,
     endpoint: site.form.ajaxEndpoint,
@@ -467,6 +484,7 @@ export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
         noPackage: f.noPackage,
         noMessage: f.noMessage,
         whatsappRequest: f.whatsappRequest,
+        previewNote: f.previewNote,
       },
       mail: { body: t.mail.body, notFilled: t.mail.notFilled },
       textSize: { label: t.header.textSize, states: t.header.textSizeState },
@@ -501,14 +519,21 @@ export function renderPage(lang, { year = new Date().getFullYear() } = {}) {
   };
 
   // Zet thema en tekstgrootte vóór het tekenen, zodat de pagina niet knippert.
+  // ?edit=true achter het adres opent de editor, net als bij de vcard.
+  // In het voorbeeld van de editor tellen de keuzes van bezoekers niet mee.
   const bootScript = raw(
-    `(function(){var d=document.documentElement;d.classList.add('js');try{var s=localStorage,m=s.getItem('bbs-mode')||'dark',a=s.getItem('bbs-accent'),z=s.getItem('bbs-scale');` +
-      `d.dataset.theme=m==='light'||(m==='system'&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';` +
-      `if(a)d.dataset.accent=a;if(z)d.dataset.scale=z;}catch(e){}})();`,
+    preview
+      ? `(function(){var d=document.documentElement;d.classList.add('js');` +
+          `d.dataset.theme='${mode}'==='light'||('${mode}'==='system'&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';})();`
+      : `(function(){var d=document.documentElement;d.classList.add('js');` +
+          `if(new URLSearchParams(location.search).get('edit')==='true'){location.replace('${root}bewerk/');return;}` +
+          `try{var s=localStorage,m=s.getItem('bbs-mode')||'${mode}',a=s.getItem('bbs-accent'),z=s.getItem('bbs-scale');` +
+          `d.dataset.theme=m==='light'||(m==='system'&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';` +
+          `if(a)d.dataset.accent=a;if(z)d.dataset.scale=z;}catch(e){}})();`,
   );
 
   const doc = html`<!doctype html>
-<html lang="${lang}" data-theme="dark" data-accent="midnight" data-scale="0">
+<html lang="${lang}" data-theme="${mode === 'light' ? 'light' : 'dark'}" data-accent="${accent}" data-scale="0"${preview ? raw(' data-preview') : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -4,8 +4,9 @@ Nieuwe versie van [bbss.to](https://bbss.to): dezelfde inhoud, pakketten en
 prijsregels, maar als snelle statische site die overal te hosten is. Met een
 Nederlandse en Engelse pagina, de pakketcalculator en het aanvraagformulier.
 
-De map `site/` is de complete website. Die kun je zo uploaden naar elke
-hosting; er is geen server, database of WordPress nodig.
+Alle inhoud staat in `inhoud.json` en is te bewerken in de editor op
+`/bewerk/`. GitHub bouwt en publiceert de site automatisch; er is geen server,
+database of WordPress nodig.
 
 ## Wat is er beter dan op de huidige site
 
@@ -47,9 +48,9 @@ Hier heb ik een keuze gemaakt die jij moet bevestigen:
 
 1. **Prijsplafond.** Op de oude site stond in de Nederlandse tekst "maximaal
    € 59", maar de berekening, de FAQ en de Engelse tekst gebruikten € 66. Nu
-   staat overal **€ 66** (`priceCap` in `src/content/site.js`, in centen).
+   staat overal **€ 66**. Aan te passen in de editor: tabblad Bedrijf.
 2. **Belknop.** Die wees naar het voorbeeldnummer 06 12345678. Nu belt hij
-   het WhatsApp-nummer 06 34 00 19 04 (`phone` in `src/content/site.js`).
+   het WhatsApp-nummer 06 34 00 19 04. Aan te passen in de editor: tabblad Bedrijf.
 3. **"T.w.v." op de pakketkaarten.** De kaarten zeiden bijvoorbeeld "Incl. 2
    modules (t.w.v. € 8,44)", terwijl de calculator altijd de duurste modules
    gratis maakt (dat kan meer waard zijn). Nu staat er "2 modules naar keuze
@@ -58,84 +59,112 @@ Hier heb ik een keuze gemaakt die jij moet bevestigen:
    Verkoop je ook aan particulieren, dan moeten prijzen inclusief btw zijn.
 5. **Logo.** Het oude logo was een afbeelding die ik niet kon downloaden. De
    naam staat nu als tekst met een nieuw beeldmerk (een fundering met blokken).
-   Je eigen logo kan in `src/render/icons.js` (`brandMark`).
+   Je eigen logo upload je in de editor: tabblad Stijl.
 6. **Teksten.** Ik heb de teksten herschreven in gewone taal. De feiten komen
    van de huidige site: prijzen, opzegbaar per kwartaal, contact binnen 24 uur,
    online in 3 tot 5 werkdagen, SSL, back-ups en AVG.
 
-## Inhoud aanpassen
+## Twee versies: publiek en bewerken
 
-Alle inhoud staat in `src/content/`:
+Net als bij de vcard zijn er twee versies van dezelfde site:
 
-| Bestand | Wat staat erin |
-| --- | --- |
-| `site.js` | Contactgegevens, FormSubmit-adres, prijsplafond, beoordeling |
-| `catalog.js` | Pakketten, modules en losse extra's met prijzen (in centen) |
-| `faq.js` | Veelgestelde vragen |
-| `copy.js` | Alle overige teksten, Nederlands en Engels |
+- **Publiek:** de site zelf, voor bezoekers.
+- **Bewerken:** `/bewerk/`, of `?edit=true` achter het adres van de site. Links
+  pas je alles aan, rechts zie je meteen de echte pagina. Er staat geen link
+  naar deze pagina op de site, en zoekmachines slaan hem over.
 
-Na een wijziging bouw je de site opnieuw (Node 20 of nieuwer, verder niets
-nodig):
+In de editor pas je alles aan: bedrijfs- en contactgegevens, kleurthema en
+weergave, logo, alle teksten (Nederlands en Engels), diensten, pakketten,
+modules en prijzen, werkwijze, de bevestigingsmail en de veelgestelde vragen.
+Onder **Overige teksten** staan de rest: menu, knoppen, foutmeldingen en meer.
+
+Wat je verandert, blijft als concept in je eigen browser. Iedereen die de
+editor opent, kan dus bewerken, maar alleen de eigenaar zet het online:
+
+1. Je klikt op **Exporteer**. Je krijgt het bestand `inhoud.json`. Bewerkt
+   iemand anders de site, dan kiest die **Stuur naar de eigenaar**: op een
+   telefoon gaat het bestand via WhatsApp of mail, op een computer opent een
+   mail aan het e-mailadres van de site.
+2. Krijg je een bestand van iemand anders, open het dan met **Importeer** en
+   bekijk het voorbeeld. Wijzigt het bestand het e-mailadres, telefoonnummer
+   of formulieradres, dan meldt de editor dat.
+3. Upload `inhoud.json` op GitHub in de hoofdmap van deze repository:
+   **Add file → Upload files**, sleep het bestand erin en klik op
+   **Commit changes**.
+4. GitHub controleert de inhoud, bouwt de site en publiceert hem. Na een paar
+   minuten staat de nieuwe versie online. Klopt er iets niet, dan stopt de
+   publicatie en blijft de oude site staan; onder **Actions** zie je wat er
+   mis is.
+
+## Inhoud zonder editor aanpassen
+
+Alle inhoud staat in één bestand: `inhoud.json`. Dat kun je ook direct op
+GitHub bewerken (potloodje). Prijzen staan in centen: `422` is € 4,22. Woorden
+tussen accolades, zoals `{name}`, worden automatisch ingevuld.
+
+Zelf bouwen en testen (Node 20 of nieuwer, verder niets nodig):
 
 ```bash
 npm run build
 ```
 
-Controleren:
-
 ```bash
 npm test
 ```
 
-De tests rekenen de prijsregels na (inbegrepen modules, plafond, extra's),
-controleren de bouwtekening en kijken of de gebouwde pagina's kloppen: geen
-kapotte links, elk veld een label, geldige gegevens en `site/` bijgewerkt.
+De build controleert eerst de inhoud en stopt met een duidelijke melding als
+er iets ontbreekt of niet klopt. De tests rekenen de prijsregels na, controleren
+de bouwtekening en de pagina's (links, labels, gegevens) en testen de controle
+op de inhoud zelf.
 
 ## Bekijken op je computer
+
+```bash
+npm run build
+```
 
 ```bash
 npm run serve
 ```
 
-Open daarna http://localhost:4173 (of http://localhost:4173/en/).
+Open daarna http://localhost:4173 voor de site of http://localhost:4173/bewerk/
+voor de editor.
 
 ## Online zetten
 
-Dit gaat automatisch. Bij elke wijziging op de hoofdbranch test en bouwt
-GitHub Actions de site (`.github/workflows/publish.yml`) en zet de map `site/`
-op GitHub Pages.
+Dit gaat automatisch. Bij elke wijziging op de hoofdbranch bouwt en test GitHub
+Actions de site uit `inhoud.json` (`.github/workflows/publish.yml`) en zet de
+map `site/` op GitHub Pages.
 
 Eenmalig instellen: **Settings → Pages → Source: GitHub Actions**.
 
 Komt de site op een eigen domein zoals bbss.to? Vul dat in onder Settings →
-Pages → Custom domain. Komt hij op een ander adres dan https://bbss.to, pas dan
-`url` aan in `src/content/site.js` en draai `npm run build`.
-
-Verstuur na de eerste publicatie één keer een test-aanvraag. Het formulier
-gebruikt hetzelfde FormSubmit-adres als de huidige site.
+Pages → Custom domain, en zet hetzelfde adres bij "Adres van de website" in de
+editor (tabblad Bedrijf, Geavanceerd).
 
 ## Hoe het in elkaar zit
 
 ```
 webvb/
-├── .github/workflows/   publiceert site/ automatisch op GitHub Pages
-├── build.mjs              bouwt site/index.html, site/en/index.html, sitemap en robots.txt
-├── src/
-│   ├── content/           alle teksten, prijzen en gegevens
-│   └── render/            HTML-sjablonen en iconen
-├── site/                  de website zelf (dit wordt gepubliceerd)
-│   ├── assets/css/        vormgeving
-│   ├── assets/js/         calculator, formulier en instellingen
+├── inhoud.json            alle inhoud: teksten, prijzen, contact, stijl
+├── build.mjs              controleert inhoud.json en bouwt de pagina's in site/
+├── .github/workflows/     publiceert site/ automatisch op GitHub Pages
+├── site/                  de website (dit wordt gepubliceerd)
+│   ├── bewerk/            de editor
+│   ├── assets/css/        vormgeving van site en editor
+│   ├── assets/js/         calculator, formulier, instellingen
+│   │   ├── render/        bouwt de pagina (bij het bouwen én in de editor)
+│   │   ├── editor/        de editor
+│   │   └── content.js     controle op inhoud.json
 │   ├── assets/fonts/      lettertype Archivo
 │   └── assets/img/        deel-afbeeldingen
-└── test/                  tests voor prijzen en gebouwde pagina's
+└── test/                  tests
 ```
 
-De prijsberekening (`site/assets/js/quote.js`) en de bouwtekening
-(`site/assets/js/drawing.js`) worden zowel bij het bouwen als in de browser
-gebruikt, zodat de pagina vóór en na het laden van JavaScript hetzelfde laat
-zien. Zonder JavaScript blijft alles leesbaar en valt het formulier terug op
-een gewone verzending naar FormSubmit.
+De pagina's `site/index.html` en `site/en/index.html` staan niet in de
+repository: ze worden bij elke publicatie opnieuw gebouwd uit `inhoud.json`.
+De editor gebruikt dezelfde code om het voorbeeld te maken, dus wat je in de
+editor ziet, is precies wat er online komt.
 
 ## Bronnen
 

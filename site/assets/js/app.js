@@ -15,22 +15,26 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (match, key) =
 const money = (cents) => formatMoney(cents, lang);
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const store = {
-  get(key) {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  set(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch {
-      /* privémodus of geblokkeerde opslag: instelling geldt dan alleen nu */
-    }
-  },
-};
+// In het voorbeeld van de editor tellen opgeslagen keuzes van bezoekers niet
+// mee: dan zie je precies de standaardinstellingen uit de inhoud.
+const store = data.preview
+  ? { get: () => null, set() {} }
+  : {
+      get(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          /* privémodus of geblokkeerde opslag: instelling geldt dan alleen nu */
+        }
+      },
+    };
 
 /* ---------- Weergave-instellingen ---------- */
 
@@ -39,8 +43,8 @@ const ACCENTS = ['midnight', 'emerald', 'ocean', 'amber'];
 const prefersLight = matchMedia('(prefers-color-scheme: light)');
 
 const settings = {
-  mode: MODES.includes(store.get('bbs-mode')) ? store.get('bbs-mode') : 'dark',
-  accent: ACCENTS.includes(store.get('bbs-accent')) ? store.get('bbs-accent') : 'midnight',
+  mode: MODES.includes(store.get('bbs-mode')) ? store.get('bbs-mode') : data.style.mode,
+  accent: ACCENTS.includes(store.get('bbs-accent')) ? store.get('bbs-accent') : data.style.accent,
   scale: [0, 1, 2].includes(Number(store.get('bbs-scale'))) ? Number(store.get('bbs-scale')) : 0,
 };
 
@@ -371,6 +375,15 @@ if (requestForm) {
       _template: 'table',
       _autoresponse: mailText(values, ''),
     };
+
+    // In de editor wordt er niets verstuurd.
+    if (data.preview) {
+      requestForm.hidden = true;
+      successEl.querySelector('[data-success-text]').textContent = f.previewNote;
+      successEl.hidden = false;
+      successEl.focus();
+      return;
+    }
 
     setSending(true);
     try {
