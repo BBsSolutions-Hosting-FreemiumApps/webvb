@@ -1,0 +1,168 @@
+/**
+ * Design tokens — evenementenkalender.
+ *
+ * Bevat uitsluitend de tokens uit het bouwcontract. Componenten gebruiken deze
+ * variabelen en definieren ze nooit opnieuw.
+ *
+ * Thema's:
+ *   - licht  : :root (standaard)
+ *   - donker : systeemvoorkeur (prefers-color-scheme) tenzij handmatig 'light'
+ *              is gekozen, en altijd bij data-theme="dark".
+ *
+ * Contrast (WCAG 2.1, berekend op de exacte hexwaarden hieronder):
+ *   licht   --text/--bg 16.91:1 · --text-muted/--bg 5.82:1 · --accent-contrast/--accent 6.25:1
+ *   donker  --text/--bg 15.84:1 · --text-muted/--bg 8.38:1 · --accent-contrast/--accent 6.90:1
+ *   --text-subtle draagt echte tekst (zoekplaceholder, weeknummers, dagen buiten
+ *   de maand) en haalt daarom overal >= 4.5:1 (WCAG 1.4.3):
+ *     licht  #626a78 op --bg 5.09:1 · op --surface 5.45:1 · op --bg-sunken 4.65:1
+ *     donker #818b9a op --bg 5.44:1 · op --surface 5.06:1 · op --bg-sunken 5.68:1
+ *   --border-strong haalt in beide thema's >= 3:1 tegen --bg en --surface, zodat
+ *   randen van formuliervelden en knoppen aan WCAG 1.4.11 voldoen.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------------------------------------------------------------- Typografie */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol';
+
+  --text-xs: 0.75rem;   /* 12px */
+  --text-sm: 0.875rem;  /* 14px */
+  --text-base: 1rem;    /* 16px */
+  --text-lg: 1.125rem;  /* 18px */
+  --text-xl: 1.25rem;   /* 20px */
+  --text-2xl: 1.5rem;   /* 24px */
+
+  /* --------------------------------------------------------------------- Ruimte */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+
+  /* --------------------------------------------------------------------- Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------- Kleuren — licht thema */
+  /* Neutrale grijsschaal met een koele ondertoon. */
+  --bg: #f6f7f9;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #eaedf2;
+  --surface: #ffffff;
+  --surface-hover: #eff1f6;
+  --border: #d7dce4;
+  --border-strong: #858e9e;
+
+  --text: #12161d;
+  --text-muted: #586172;
+  /* Donker genoeg voor 4.5:1 op --bg-sunken, de lichtste ondergrond waarop
+     dit token tekst draagt (weeknummerkolom). */
+  --text-subtle: #626a78;
+
+  /* Indigo accent. */
+  --accent: #4a4fd4;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e8e9fb;
+
+  --danger: #bf2438;
+  --danger-soft: #fdebed;
+
+  /* Markering van "vandaag": warm, en duidelijk anders dan het accent. */
+  --today: #b0530a;
+
+  /* Focusring: warm oranje, complementair aan het indigo accent. */
+  --focus-ring: #d9530f;
+
+  /* ------------------------------------------------------ Schaduw — licht thema */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 1px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.09), 0 2px 4px rgba(16, 24, 40, 0.05);
+  --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.14), 0 4px 12px rgba(16, 24, 40, 0.07);
+}
+
+/* ============================================================================
+   Donker thema — 1. via systeemvoorkeur, tenzij handmatig licht gekozen is.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --bg: #0f1217;
+    --bg-elevated: #171b22;
+    --bg-sunken: #0a0c10;
+    --surface: #161a21;
+    --surface-hover: #1e232c;
+    --border: #272d38;
+    --border-strong: #606a79;
+
+    --text: #e8ecf3;
+    --text-muted: #a4aebe;
+    --text-subtle: #818b9a;
+
+    --accent: #8d94ff;
+    --accent-contrast: #101223;
+    --accent-soft: #21254a;
+
+    --danger: #ff7a88;
+    --danger-soft: #3a1c23;
+
+    --today: #f2b33d;
+
+    --focus-ring: #ffc94d;
+
+    /* Subtieler dan in licht thema: kleinere offsets en minder blur, omdat
+       diepte in donker vooral uit --bg-elevated komt. */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 3px 8px rgba(0, 0, 0, 0.26);
+    --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.32);
+  }
+}
+
+/* ============================================================================
+   Donker thema — 2. via handmatige keuze (useTheme zet data-theme="dark").
+   ========================================================================== */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0f1217;
+  --bg-elevated: #171b22;
+  --bg-sunken: #0a0c10;
+  --surface: #161a21;
+  --surface-hover: #1e232c;
+  --border: #272d38;
+  --border-strong: #606a79;
+
+  --text: #e8ecf3;
+  --text-muted: #a4aebe;
+  --text-subtle: #818b9a;
+
+  --accent: #8d94ff;
+  --accent-contrast: #101223;
+  --accent-soft: #21254a;
+
+  --danger: #ff7a88;
+  --danger-soft: #3a1c23;
+
+  --today: #f2b33d;
+
+  --focus-ring: #ffc94d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 3px 8px rgba(0, 0, 0, 0.26);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+/* Handmatig licht gekozen terwijl het systeem donker staat: :root hierboven
+   levert de lichte waarden al, deze regel maakt alleen color-scheme expliciet
+   zodat native widgets (scrollbars, datumkiezers) mee terugschakelen. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
