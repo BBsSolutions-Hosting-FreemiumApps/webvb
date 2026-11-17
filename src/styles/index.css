@@ -1,0 +1,16 @@
+/**
+ * Enige stijl-entrypoint van de applicatie.
+ *
+ * `main.tsx` importeert uitsluitend dit bestand; het haalt eerst de design
+ * tokens binnen en daarna de basisstijl (reset, globale defaults en de
+ * herbruikbare utility-klassen `.btn`, `.input`, `.field`, `.card`, `.chip`
+ * en `.sr-only`). Componentspecifieke stijl hoort niet hier maar in het
+ * CSS-bestand naast het component, dat het zelf importeert.
+ *
+ * `base.css` importeert `tokens.css` zelf ook; die dubbele import is
+ * idempotent — het zijn exact dezelfde declaraties op dezelfde selectors.
+ * De volgorde blijft daarmee gegarandeerd: tokens eerst, basis daarna.
+ */
+
+@import './tokens.css';
+@import './base.css';
