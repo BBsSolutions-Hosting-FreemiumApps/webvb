@@ -1,8 +1,10 @@
-name: Deploy naar GitHub Pages
+name: Website publiceren
 
+# Bij elke push naar de hoofdbranch: testen, bouwen en de map site/
+# publiceren op GitHub Pages. Werkt ook als de hoofdbranch later een
+# andere naam krijgt (bijvoorbeeld main).
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,17 +26,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
+      - name: Bouwen
+        run: npm run build
+
+      - name: Controleren dat site/ bijgewerkt in de repo staat
+        run: git diff --exit-code -- site
+
+      - name: Testen
+        run: npm test
 
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build

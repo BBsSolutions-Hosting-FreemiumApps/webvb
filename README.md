@@ -1,232 +1,145 @@
-# Evenementenkalender
+# Website BenBuilds Solutions
 
-Een volledige agenda-applicatie in de browser: maand-, week- en agendaweergave,
-herhalende afspraken, categorieën met kleur, zoeken en filteren, een licht/donker
-thema en import en export van `.ics`-bestanden.
+Nieuwe versie van [bbss.to](https://bbss.to): dezelfde inhoud, pakketten en
+prijsregels, maar als snelle statische site die overal te hosten is. Met een
+Nederlandse en Engelse pagina, de pakketcalculator en het aanvraagformulier.
 
-De app draait volledig aan de clientzijde. Er is geen server, geen account en
-geen netwerkverkeer: alles staat in de `localStorage` van de browser waarin je
-werkt. Bij de allereerste start wordt een kleine demo-agenda geladen zodat er
-meteen iets te zien is.
+De map `site/` is de complete website. Die kun je zo uploaden naar elke
+hosting; er is geen server, database of WordPress nodig.
 
-Gebouwd met React 18, TypeScript (strict), Vite 6 en Vitest 2. Geen UI-bibliotheek,
-geen datumbibliotheek en geen CSS-framework — de datumlogica en de stijl zitten in
-het project zelf.
+## Wat is er beter dan op de huidige site
 
-## Functies
+**Direct zichtbaar en vindbaar.** Alle tekst staat in de HTML. De huidige site
+is een JavaScript-app binnen WordPress: tot het script geladen is, zien
+bezoekers en Google een lege pagina. Ook klopten de titel (`bbss.to |`) en de
+taal (`en-US`) niet. Nu: juiste titel en beschrijving, `lang="nl"`, een
+deel-afbeelding voor WhatsApp en LinkedIn, gestructureerde gegevens voor
+Google, een sitemap en een echte Engelse pagina op `/en/`.
 
-**Weergaven**
+**Sneller.** 25 kB JavaScript in plaats van een bundel van 636 kB, en geen
+trackingscript. Het lettertype staat op je eigen server, dus er gaat geen
+bezoekersdata naar Google Fonts.
 
-- **Maand** — raster van 6 × 7 dagen met weeknummers, maximaal drie afspraken per
-  dag en een "+N meer"-knop. Volledig met het toetsenbord te bedienen: pijltjes
-  per dag, `Home`/`End` per week, `PageUp`/`PageDown` per maand.
-- **Week** — tijdraster van 00:00 tot 24:00 met een aparte strook voor
-  hele-dag-afspraken, een lijn op het huidige tijdstip en kolommen naast elkaar
-  wanneer afspraken overlappen. Klikken in het raster maakt een afspraak op het
-  aangeklikte kwartier.
-- **Agenda** — chronologische lijst van 60 dagen vanaf de getoonde datum,
-  gegroepeerd per dag met een meelopende dagkop.
+**Toegankelijker.** Inzoomen werkt weer (de oude site blokkeerde dat). De
+veelgestelde vragen zijn echte tekst in plaats van een afbeelding. Alles is met
+het toetsenbord te bedienen. Een automatische toegankelijkheidstest (axe)
+geeft 0 meldingen, in alle 8 combinaties van licht/donker en de vier kleuren.
 
-**Evenementen**
+**Een formulier dat klopt.**
+- Elke aanvraag wordt één keer verstuurd; de oude code stuurde hem drie keer
+  naar FormSubmit.
+- De bezoeker ziet alleen "verstuurd" als het echt gelukt is. Mislukt het, dan
+  blijven de gegevens staan en kan de aanvraag met één tik via WhatsApp.
+- Een verborgen spamval houdt bots tegen, en het formulier stuurt geen kopie
+  (`_cc`) meer naar een adres dat de bezoeker zelf invult.
+- Het pakket uit de calculator gaat mee in de aanvraag.
 
-- Titel (verplicht), omschrijving, locatie, categorie en een hele-dag-schakelaar.
-- Start- en einddatum met tijd; het einde schuift mee met de start en mag er nooit
-  vóór liggen.
-- Herhalingen: dagelijks, wekelijks (met keuze van weekdagen), maandelijks of
-  jaarlijks, met een interval en een einde dat nooit komt, op een datum valt of na
-  N keer stopt. Onder het formulier staat een live samenvatting
-  ("Om de 2 weken op ma, wo — tot 31 december 2026").
-- Eén losse afspraak uit een reeks verwijderen zonder de rest aan te tasten.
-- `Ctrl+Z` (`Cmd+Z` op macOS) maakt de laatste wijziging ongedaan, tot 25 stappen terug.
+**Een duidelijkere calculator.** Dezelfde rekenregels, nu met een prijsopbouw
+per regel, een "bouwtekening" van je pakket en bedragen in Nederlandse notatie
+(€ 4,22 in plaats van €4.22). Op de telefoon blijft het totaal onderin in beeld.
 
-**Overzicht en filteren**
+**Eén plek voor alle prijzen.** Pakketkaarten, calculator, FAQ en tests lezen
+dezelfde gegevens, dus ze kunnen elkaar niet meer tegenspreken.
 
-- Zoeken op titel, omschrijving en locatie; het aantal gevonden afspraken wordt
-  voorgelezen in een `aria-live`-regio.
-- Categorieën aan- en uitzetten, hernoemen, van kleur veranderen, toevoegen en
-  verwijderen. Er blijft altijd minstens één categorie over; afspraken van een
-  verwijderde categorie verhuizen naar de eerste overgebleven categorie.
-- Een zijbalk met een mini-maandkalender, de categorielijst en "Binnenkort": de
-  eerstvolgende acht afspraken uit de komende 30 dagen.
+## Graag even controleren
 
-**Thema en toegankelijkheid**
+Hier heb ik een keuze gemaakt die jij moet bevestigen:
 
-- Licht, donker of "volg het systeem"; de keuze wordt onthouden.
-- Alle kleurcombinaties halen WCAG 2.1 AA (gewone tekst ≥ 4,5:1, hoofdtekst ≥ 7:1);
-  randen van bedienbare elementen halen ≥ 3:1.
-- Kleur is nergens de enige drager van betekenis — een categorie toont altijd ook
-  haar naam.
-- Elke bedienbare control heeft een zichtbare focusring en een toegankelijke naam;
-  de dialogen zijn echte modals met focus-trap en focusherstel.
-- Alle animaties vervallen onder `prefers-reduced-motion: reduce`.
+1. **Prijsplafond.** Op de oude site stond in de Nederlandse tekst "maximaal
+   € 59", maar de berekening, de FAQ en de Engelse tekst gebruikten € 66. Nu
+   staat overal **€ 66** (`priceCap` in `src/content/site.js`, in centen).
+2. **Belknop.** Die wees naar het voorbeeldnummer 06 12345678. Nu belt hij
+   het WhatsApp-nummer 06 34 00 19 04 (`phone` in `src/content/site.js`).
+3. **"T.w.v." op de pakketkaarten.** De kaarten zeiden bijvoorbeeld "Incl. 2
+   modules (t.w.v. € 8,44)", terwijl de calculator altijd de duurste modules
+   gratis maakt (dat kan meer waard zijn). Nu staat er "2 modules naar keuze
+   inbegrepen".
+4. **Btw.** Nergens staat of de prijzen inclusief of exclusief btw zijn.
+   Verkoop je ook aan particulieren, dan moeten prijzen inclusief btw zijn.
+5. **Logo.** Het oude logo was een afbeelding die ik niet kon downloaden. De
+   naam staat nu als tekst met een nieuw beeldmerk (een fundering met blokken).
+   Je eigen logo kan in `src/render/icons.js` (`brandMark`).
+6. **Teksten.** Ik heb de teksten herschreven in gewone taal. De feiten komen
+   van de huidige site: prijzen, opzegbaar per kwartaal, contact binnen 24 uur,
+   online in 3 tot 5 werkdagen, SSL, back-ups en AVG.
 
-## Schermformaten
+## Inhoud aanpassen
 
-De app is bruikbaar vanaf 360px breed en getest tot en met grote schermen.
+Alle inhoud staat in `src/content/`:
 
-| Breedte | Gedrag |
+| Bestand | Wat staat erin |
 | --- | --- |
-| ≥ 900px | Vaste zijbalk van 280px links, kopbalk op één rij, volledige knoplabels |
-| 560 – 899px | Zijbalk wordt een uitschuifbaar paneel achter de hamburgerknop; kopbalk op twee rijen met icoonknoppen; het maandraster laat de weeknummerkolom vallen (vanaf < 700px) |
-| < 560px | De app-titel wordt visueel verborgen, het zoekveld krijgt een eigen rij, de weekweergave scrollt horizontaal en het evenementformulier wordt een schermvullend blad |
-| < 480px | Afspraken in het maandraster worden gekleurde stippen; de volledige omschrijving blijft beschikbaar via de toegankelijke naam |
+| `site.js` | Contactgegevens, FormSubmit-adres, prijsplafond, beoordeling |
+| `catalog.js` | Pakketten, modules en losse extra's met prijzen (in centen) |
+| `faq.js` | Veelgestelde vragen |
+| `copy.js` | Alle overige teksten, Nederlands en Engels |
 
-De pagina zelf scrollt nooit: de kopbalk en de zijbalk staan vast en alleen het
-hoofdvenster schuift.
-
-Ondersteund zijn de actuele versies van Chrome, Edge, Firefox en Safari. De app
-gebruikt `dvh`-eenheden, `:focus-visible` en `color-mix()`; voor dat laatste staat
-overal een platte kleur als terugval, dus zonder `color-mix()` blijft alles
-leesbaar.
-
-## Draaien
-
-Node 18 of nieuwer.
+Na een wijziging bouw je de site opnieuw (Node 20 of nieuwer, verder niets
+nodig):
 
 ```bash
-npm install      # afhankelijkheden installeren
-npm run dev      # ontwikkelserver met hot reload
-npm run build    # typecontrole + productiebundel in dist/
-npm run preview  # de gebouwde bundel lokaal serveren
-npm test         # de volledige testsuite één keer draaien
+npm run build
 ```
 
-Verder beschikbaar:
+Controleren:
 
 ```bash
-npm run typecheck   # alleen tsc --noEmit
-npm run lint        # eslint over het hele project
-npm run test:watch  # vitest in watchmodus
+npm test
 ```
 
-## Projectstructuur
+De tests rekenen de prijsregels na (inbegrepen modules, plafond, extra's),
+controleren de bouwtekening en kijken of de gebouwde pagina's kloppen: geen
+kapotte links, elk veld een label, geldige gegevens en `site/` bijgewerkt.
 
-```
-index.html              HTML-schil; laadt src/main.tsx
-src/
-  main.tsx              entrypoint: createRoot + StrictMode, mount op #root
-  App.tsx               applicatieschil: staat, venster, sneltoetsen, wiring
-  App.css               layout van kopbalk, zijbalk en hoofdvenster
-  types.ts              domeinmodel — leidend voor alle andere modules
-  lib/                  pure logica, zonder React en zonder DOM
-    date.ts             datumrekenkunde en Nederlandse opmaak, maandag-eerst
-    recurrence.ts       herhalingsreeksen uitvouwen en omschrijven
-    occurrences.ts      verschijningen zoeken, groeperen en in kolommen leggen
-    ics.ts              .ics lezen en schrijven (RFC 5545)
-    storage.ts          localStorage, validatie/normalisatie en de demo-agenda
-  hooks/
-    useEvents.ts        de volledige agendastaat met undo-stapel en persistentie
-    useTheme.ts         licht/donker/systeem, zet data-theme op <html>
-  components/           React-componenten, elk met een eigen CSS-bestand
-    CalendarHeader      titel, navigatie, zoeken, weergavekeuze, thema, import/export
-    Sidebar             mini-kalender, categoriefilter en "Binnenkort"
-    MonthView           maandraster
-    WeekView            weekraster met tijdlijn
-    AgendaView          agendalijst
-    EventDialog         formulier voor aanmaken en bewerken
-    EventChip           één afspraak in compacte, blok- of rijvorm
-    Modal               dialoogprimitief met focus-trap
-    ConfirmDialog       bevestiging voor verwijderacties
-    Toast               aria-live-meldingen
-  styles/
-    index.css           enige stijl-entrypoint
-    tokens.css          design tokens (kleur, ruimte, radius, schaduw, typografie)
-    base.css            reset, globale defaults en utility-klassen
-  test/setup.ts         Testing Library-setup voor Vitest
+## Bekijken op je computer
+
+```bash
+npm run serve
 ```
 
-Elke map heeft één taak: `lib/` bevat pure functies die je zonder DOM kunt testen,
-`hooks/` verbindt die logica met React-staat, `components/` rendert en `styles/`
-levert de gedeelde visuele taal. `App.tsx` is de enige plek waar die lagen elkaar
-raken.
+Open daarna http://localhost:4173 (of http://localhost:4173/en/).
 
-De testbestanden staan naast de code die ze testen (`date.test.ts` naast `date.ts`).
+## Online zetten
 
-## Tijd- en opslagconventies
+Dit gaat automatisch. Bij elke wijziging op de hoofdbranch test en bouwt
+GitHub Actions de site (`.github/workflows/publish.yml`) en zet de map `site/`
+op GitHub Pages.
 
-- **Tijdstippen zijn lokale wandkloktijd zonder tijdzone**, opgeslagen als
-  `YYYY-MM-DDTHH:mm`. Een afspraak van 09:00 blijft 09:00, ook als het bestand in
-  een andere tijdzone wordt geopend. Alleen bij `.ics`-uitwisseling wordt er
-  geconverteerd.
-- Strings worden nooit met `new Date(string)` gelezen — dat zou ze als UTC
-  interpreteren — maar altijd met `parseLocal()` uit `lib/date.ts`. Die functie
-  gooit niet: ongeldige invoer levert een ongeldige `Date` op, te herkennen met
-  `Number.isNaN(d.getTime())`.
-- **De week begint op maandag** en de locale is `nl-NL`. Weeknummers volgen
-  ISO-8601. Maand- en dagnamen komen uit handgeschreven tabellen in `lib/date.ts`,
-  niet uit `Intl`, zodat de uitvoer niet afhangt van de ICU-data van de omgeving.
-- Een **hele-dag-afspraak** loopt van `T00:00` op de startdag tot `T23:59` op de
-  einddag.
-- Een verwijderde losse afspraak uit een reeks wordt bewaard als **exception**: een
-  `YYYY-MM-DD`-datum in `event.exceptions`. De reeks zelf blijft intact.
-- De staat staat onder de sleutel **`evenementenkalender.v1`** in `localStorage`,
-  de themakeuze apart onder `evenementenkalender.theme`. Alles wat wordt ingelezen
-  gaat langs `sanitizeState()`: titels worden getrimd, tijden genormaliseerd, een
-  eind vóór de start wordt gecorrigeerd en een verwijzing naar een onbekende
-  categorie wordt rechtgezet. Corrupte of ontbrekende data levert de demo-agenda
-  op; een bewust leeggemaakte agenda blijft leeg.
-- Is `localStorage` niet beschikbaar (privénavigatie, geblokkeerde opslag, vol
-  quotum), dan werkt de app gewoon door — er wordt dan alleen niets bewaard.
+Eenmalig instellen: **Settings → Pages → Source: GitHub Actions**.
 
-## Sneltoetsen
+Komt de site op een eigen domein zoals bbss.to? Vul dat in onder Settings →
+Pages → Custom domain. Komt hij op een ander adres dan https://bbss.to, pas dan
+`url` aan in `src/content/site.js` en draai `npm run build`.
 
-Deze toetsen werken zolang de focus niet in een invoerveld staat en er geen venster
-openstaat.
+Verstuur na de eerste publicatie één keer een test-aanvraag. Het formulier
+gebruikt hetzelfde FormSubmit-adres als de huidige site.
 
-| Toets | Actie |
-| --- | --- |
-| `M` | Maandweergave |
-| `W` | Weekweergave |
-| `A` | Agendaweergave |
-| `T` | Ga naar vandaag |
-| `N` | Nieuw evenement |
-| `/` | Zoekveld focussen |
-| `Ctrl+Z` / `Cmd+Z` | Laatste wijziging ongedaan maken |
-| `?` | Overzicht van de sneltoetsen |
-| `Esc` | Open venster sluiten |
+## Hoe het in elkaar zit
 
-In het maandraster, en in de mini-kalender van de zijbalk:
+```
+webvb/
+├── .github/workflows/   publiceert site/ automatisch op GitHub Pages
+├── build.mjs              bouwt site/index.html, site/en/index.html, sitemap en robots.txt
+├── src/
+│   ├── content/           alle teksten, prijzen en gegevens
+│   └── render/            HTML-sjablonen en iconen
+├── site/                  de website zelf (dit wordt gepubliceerd)
+│   ├── assets/css/        vormgeving
+│   ├── assets/js/         calculator, formulier en instellingen
+│   ├── assets/fonts/      lettertype Archivo
+│   └── assets/img/        deel-afbeeldingen
+└── test/                  tests voor prijzen en gebouwde pagina's
+```
 
-| Toets | Actie |
-| --- | --- |
-| `←` `→` `↑` `↓` | Per dag verplaatsen |
-| `Home` / `End` | Naar het begin of het eind van de week |
-| `PageUp` / `PageDown` | Een maand terug of vooruit |
-| `Enter` / `Spatie` | De dag kiezen, of op een lege dag een afspraak aanmaken |
+De prijsberekening (`site/assets/js/quote.js`) en de bouwtekening
+(`site/assets/js/drawing.js`) worden zowel bij het bouwen als in de browser
+gebruikt, zodat de pagina vóór en na het laden van JavaScript hetzelfde laat
+zien. Zonder JavaScript blijft alles leesbaar en valt het formulier terug op
+een gewone verzending naar FormSubmit.
 
-De weergaveschakelaar in de kopbalk volgt het ARIA-tabspatroon: `←` en `→` (plus
-`Home` en `End`) wisselen van weergave zodra een van de drie knoppen focus heeft.
+## Bronnen
 
-## .ics-interoperabiliteit
-
-**Exporteren** levert via de knop in de kopbalk een bestand `evenementenkalender.ics`
-op: een complete `VCALENDAR` met CRLF-regeleindes en regels gevouwen op 75 octetten,
-zoals RFC 5545 voorschrijft. Per afspraak worden `UID`, `SUMMARY`, `DESCRIPTION`,
-`LOCATION`, `DTSTART`, `DTEND`, `DTSTAMP`, `CATEGORIES` en waar van toepassing
-`RRULE` en `EXDATE` geschreven.
-
-- Getimede afspraken gaan als *floating time* de deur uit (`20260920T090000`, zonder
-  `Z` en zonder `TZID`). Dat past bij de opslagconventie hierboven: de kloktijd
-  blijft staan, ongeacht de tijdzone van de ontvanger.
-- Hele-dag-afspraken gaan als `VALUE=DATE` met een **exclusieve** `DTEND` (de dag na
-  de laatste dag), zoals de standaard vereist.
-- Herhalingen worden vertaald naar `RRULE` met `FREQ`, `INTERVAL`, `BYDAY`, `UNTIL`
-  of `COUNT`; verwijderde losse afspraken worden `EXDATE`.
-
-**Importeren** gebeurt met de importknop; het gekozen bestand wordt aan de bestaande
-agenda toegevoegd, niet eroverheen geschreven. Categorieën uit het bestand worden
-gekoppeld op naam (hoofdletterongevoelig) en anders als nieuwe categorie aangemaakt
-met een kleur uit het palet.
-
-De import is bewust tolerant: onbekende onderdelen leveren een waarschuwing op in
-plaats van een foutmelding, `VALARM`- en `VTIMEZONE`-blokken worden overgeslagen,
-`DURATION` wordt gelezen als `DTEND` ontbreekt, en een afspraak zonder `SUMMARY`
-heet `(naamloos)`. Het aantal geïmporteerde afspraken en de eerste waarschuwing
-verschijnen na afloop in een melding.
-
-Eén beperking is het vermelden waard: een `DTSTART` met een `TZID`-parameter wordt
-overgenomen als lokale wandkloktijd, zonder omrekening. Er is geen
-tijdzonedatabase in het project, en de opslagconventie is toch al floating tijd.
-Bij zo'n bestand verschijnt er een waarschuwing per aangetroffen tijdzone.
-Een heen-en-weer-rondje (exporteren, weer importeren) levert veld voor veld
-dezelfde afspraken op.
+- Lettertype [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font
+  License (`site/assets/fonts/OFL.txt`)
+- Iconen van [Lucide](https://lucide.dev) (ISC-licentie) en het WhatsApp-icoon
+  van [Simple Icons](https://simpleicons.org) (CC0)
