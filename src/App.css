@@ -1,0 +1,202 @@
+/**
+ * Layout van de applicatieschil.
+ *
+ * De pagina zelf scrollt nooit: `.app` is precies één schermhoogte hoog en
+ * verdeelt die met CSS-grid over de kopbalk (volle breedte), de zijbalk
+ * (links, vaste kolom) en het hoofdvenster (rechts, scrollt als enige).
+ *
+ * Breekpunten:
+ *   >= 900px  zijbalkkolom van 280px, hamburger verborgen
+ *   <  900px  geen zijbalkkolom; de zijbalk wordt een off-canvas paneel dat
+ *             het component zelf verzorgt, en de hamburger verschijnt
+ *
+ * Alleen tokens uit `styles/tokens.css`; er worden hier geen nieuwe
+ * design tokens gedefinieerd.
+ */
+
+/* ---------------------------------------------------------------- raster -- */
+
+.app {
+  display: grid;
+  grid-template-areas:
+    'header header'
+    'sidebar main';
+  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+/* ------------------------------------------------------------- skip-link -- */
+
+.app__skip {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1200;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  /* Buiten beeld tot hij focus krijgt; niet met display:none, want dan is hij
+     ook niet meer te focussen. */
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.app__skip:focus-visible,
+.app__skip:focus {
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------- kopbalk -- */
+
+.app__header {
+  grid-area: header;
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+}
+
+/* De kopbalk plakt van zichzelf bovenaan; binnen dit raster scrollt er niets
+   achter langs, dus de sticky-laag mag hier gewoon meelopen in de flexrij. */
+.app__header > .calendar-header {
+  position: static;
+  flex: 1 1 auto;
+  min-width: 0;
+  border-bottom: 0;
+  background-color: transparent;
+}
+
+.app__menu {
+  flex: none;
+  margin: var(--space-3) 0 0 var(--space-3);
+}
+
+@media (min-width: 900px) {
+  /* Vanaf hier staat de zijbalk vast in beeld en is de hamburger overbodig. */
+  .app__menu {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- zijbalk -- */
+
+/* De vaste zijbalk is een eigen kaart (rand, radius, schaduw); deze kolom
+   geeft haar alleen ruimte en scrollt mee als de inhoud hoger wordt dan het
+   scherm. */
+.app__sidebar {
+  grid-area: sidebar;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--bg);
+}
+
+@media (max-width: 899px) {
+  /* Onder 900px verzorgt het component zelf een off-canvas paneel met een
+     eigen `position: fixed`-laag. De wrapper mag dan geen kolom meer innemen,
+     niets afknippen en geen klikken opvangen. */
+  .app__sidebar {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+    pointer-events: none;
+  }
+}
+
+/* ----------------------------------------------------------- hoofdvenster -- */
+
+.app__main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app__main:focus {
+  outline: none;
+}
+
+/* De weergave krijgt een bepaalde hoogte — maand-, week- en agendaweergave
+   rekenen daarop — en scrollt pas wanneer het venster te laag wordt. */
+.app__view {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ------------------------------------------------------------ sneltoetsen -- */
+
+.app__shortcuts-intro {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.app__shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.app__shortcut {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.app__shortcut dt {
+  flex: none;
+  width: 8.5rem;
+}
+
+.app__shortcut dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.app__key {
+  display: inline-block;
+  padding: 0.125rem var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-sunken);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .app__shortcut {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .app__shortcut dt {
+    width: auto;
+  }
+}
