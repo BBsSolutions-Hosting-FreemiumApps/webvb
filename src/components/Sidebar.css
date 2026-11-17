@@ -1,0 +1,596 @@
+/**
+ * Sidebar — mini-maandkalender, categoriefilter en "Binnenkort".
+ *
+ * Twee vormen, gestuurd door een klasse (niet door een mediaquery), zodat de
+ * CSS altijd overeenkomt met wat de matchMedia-hook in Sidebar.tsx besloot:
+ *   .sidebar--docked  vaste zijbalk vanaf 900px
+ *   .sidebar--panel   off-canvas paneel daaronder, binnen .sidebar-layer
+ *
+ * Het gesloten paneel blijft in de DOM. `visibility: hidden` haalt het uit de
+ * tabvolgorde én uit de toegankelijkheidsboom; de vertraging op die
+ * eigenschap laat de uitschuifanimatie eerst aflopen. Onder
+ * `prefers-reduced-motion` schakelt base.css alle transities uit, waarna het
+ * paneel simpelweg verschijnt en verdwijnt.
+ *
+ * Alleen tokens uit styles/tokens.css. De enige uitzondering is --cat-color:
+ * die wordt per rij inline gezet en komt uit het datamodel.
+ */
+
+/* ============================================================== Romp ===== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.sidebar__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sidebar__section + .sidebar__section {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.sidebar__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sidebar__section-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sidebar__section-actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+}
+
+/* Kleine knopvariant voor de toolbars in dit paneel. */
+.sidebar__action {
+  min-height: 1.75rem;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+}
+
+/* ================================================== Vaste zijbalk ======== */
+
+.sidebar--docked {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ================================================ Off-canvas paneel ====== */
+
+.sidebar-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  overflow: hidden;
+  /* De laag zelf vangt niets af; alleen overlay en paneel doen dat. */
+  pointer-events: none;
+}
+
+.sidebar-layer__overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  background-color: var(--bg-sunken);
+  background-color: color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+.sidebar-layer--open .sidebar-layer__overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar--panel {
+  position: relative;
+  z-index: 1;
+  width: min(20rem, calc(100vw - var(--space-7)));
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  visibility: hidden;
+  transform: translateX(-100%);
+  border-right: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.sidebar-layer--open .sidebar--panel {
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    transform 200ms ease,
+    visibility 0s linear 0s;
+}
+
+.sidebar--panel:focus {
+  outline: none;
+}
+
+.sidebar__panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+}
+
+.sidebar__panel-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+/* ================================================== Mini-maandkalender == */
+
+.sidebar__mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.sidebar__mini-caption {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sidebar__mini-caption::first-letter {
+  text-transform: uppercase;
+}
+
+.sidebar__mini-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.sidebar__mini-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.sidebar__mini-weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sidebar__day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 1.875rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.sidebar__day:hover {
+  background-color: var(--surface-hover);
+}
+
+.sidebar__day:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--bg-elevated);
+}
+
+/* Dagen van de vorige of volgende maand. */
+.sidebar__day--outside {
+  color: var(--text-subtle);
+}
+
+/* Vandaag: eigen kleur, vet, plus een punt onder het cijfer — kleur alleen
+   zou te weinig zijn. */
+.sidebar__day--today {
+  color: var(--today);
+  font-weight: 700;
+}
+
+.sidebar__day--today::after {
+  content: '';
+  position: absolute;
+  bottom: 0.1875rem;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+}
+
+/* De gekozen dag wint van alle bovenstaande varianten. */
+.sidebar__day--selected {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.sidebar__day--selected:hover {
+  background-color: var(--accent);
+}
+
+/* ========================================================= Categorieen == */
+
+.sidebar__cats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.sidebar__cat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  border-radius: var(--radius-md);
+}
+
+.sidebar__cat:hover {
+  background-color: var(--surface-hover);
+}
+
+.sidebar__cat--form {
+  display: block;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  background-color: var(--bg-sunken);
+}
+
+.sidebar__cat--form:hover {
+  background-color: var(--bg-sunken);
+}
+
+.sidebar__cat-toggle {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+/* Echte checkbox, zelf getekend zodat hij bij de rest past. */
+.sidebar__cat-check {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-elevated);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.sidebar__cat-check::after {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  transform: scale(0);
+  transition: transform 120ms ease;
+  background-color: var(--accent-contrast);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.sidebar__cat-check:checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+.sidebar__cat-check:checked::after {
+  transform: scale(1);
+}
+
+.sidebar__cat-dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+  background-color: var(--cat-color, var(--text-subtle));
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.sidebar__cat-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-sm);
+}
+
+/* De rijknoppen blijven op een aanraakscherm zichtbaar; op een muisscherm
+   verschijnen ze bij hover of focus binnen de rij. */
+.sidebar__cat-action {
+  flex: none;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  color: var(--text-muted);
+}
+
+.sidebar__cat-action:hover:not(:disabled) {
+  color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sidebar__cat-action {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .sidebar__cat:hover .sidebar__cat-action,
+  .sidebar__cat:focus-within .sidebar__cat-action {
+    opacity: 1;
+  }
+
+  .sidebar__cat-action:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* -------------------------------------------- Inline bewerken/bevestigen */
+
+.sidebar__cat-form,
+.sidebar__cat-confirm,
+.sidebar__add-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sidebar__add-form {
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-sunken);
+}
+
+.sidebar__cat-form-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sidebar__cat-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sidebar__cat-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sidebar__confirm-text {
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.sidebar__confirm-text strong {
+  color: var(--text);
+}
+
+/* Kleurkiezer: het native swatch krijgt dezelfde radius als de rest. */
+.sidebar__color {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.sidebar__color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.sidebar__color::-webkit-color-swatch {
+  border: none;
+  border-radius: calc(var(--radius-md) - 3px);
+}
+
+.sidebar__color::-moz-color-swatch {
+  border: none;
+  border-radius: calc(var(--radius-md) - 3px);
+}
+
+.sidebar__add {
+  justify-content: flex-start;
+  width: 100%;
+  color: var(--accent);
+}
+
+.sidebar__add svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* =========================================================== Binnenkort = */
+
+.sidebar__upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.sidebar__upcoming-item {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.sidebar__upcoming-item:hover {
+  border-color: var(--border);
+  background-color: var(--surface-hover);
+}
+
+.sidebar__upcoming-bar {
+  flex: none;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background-color: var(--cat-color, var(--accent));
+}
+
+.sidebar__upcoming-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.sidebar__upcoming-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.sidebar__upcoming-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+
+.sidebar__upcoming-repeat {
+  display: flex;
+  flex: none;
+  align-items: center;
+  color: var(--text-subtle);
+}
+
+.sidebar__upcoming-repeat svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.sidebar__empty {
+  padding: var(--space-3);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* ======================================================= Zeer smal ======= */
+
+@media (max-width: 380px) {
+  .sidebar__content {
+    padding: var(--space-3);
+  }
+
+  .sidebar__day {
+    min-height: 1.75rem;
+  }
+}

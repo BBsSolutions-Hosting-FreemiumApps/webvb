@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Coat Painting | Residential Painting Specialists</title>
+<meta name="description" content="Professional residential painting: interior, exterior, woodwork, wood rot repair and wallpapering. Free on-site inspection and transparent quotes with zero hidden fees.">
+<style>
+  :root{
+    --navy:#14263b; --navy-2:#1e3a56; --ink:#1f2a37; --muted:#5b6774;
+    --line:#e4e8ee; --bg:#ffffff; --bg-soft:#f5f7fa; --accent:#e07a2f; --accent-dark:#c4661f;
+    --radius:14px; --shadow:0 10px 30px rgba(20,38,59,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .container{width:min(1140px,100% - 32px);margin-inline:auto}
+  h1,h2,h3{line-height:1.2;color:var(--navy)}
+  h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.5rem}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:2.2rem;font-size:1.05rem}
+  section{padding:80px 0}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;transition:.2s;cursor:pointer;border:2px solid transparent;font-size:1rem}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn-outline{border-color:#fff;color:#fff}
+  .btn-outline:hover{background:#fff;color:var(--navy)}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:var(--navy-2)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:800;font-size:1.25rem;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo span{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:1.1rem}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{text-decoration:none;font-weight:500;color:var(--ink)}
+  .nav ul a:hover{color:var(--accent)}
+  .nav .btn{padding:10px 20px}
+  .burger{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--navy)}
+  @media(max-width:860px){
+    .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+    .nav ul.open{display:flex}
+    .nav ul li{padding:14px 20px;border-top:1px solid var(--line)}
+    .nav .btn-head{display:none}
+    .burger{display:block}
+  }
+
+  /* Hero */
+  .hero{position:relative;color:#fff;padding:120px 0 110px;background:linear-gradient(rgba(20,38,59,.82),rgba(20,38,59,.72)),url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=70') center/cover}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.6rem);max-width:760px;margin-bottom:1rem}
+  .hero p{max-width:620px;font-size:1.15rem;opacity:.92;margin-bottom:2rem}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;font-size:.95rem}
+  .trust div{display:flex;align-items:center;gap:8px}
+  .trust b{color:var(--accent)}
+
+  /* Values */
+  .values{background:var(--bg-soft)}
+  .grid{display:grid;gap:24px}
+  .grid-4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .card .icon{width:50px;height:50px;border-radius:12px;background:#fdf0e6;color:var(--accent);display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+  .card h3{margin-bottom:8px;font-size:1.15rem}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  /* Services */
+  .service{display:flex;flex-direction:column}
+  .service img{height:190px;object-fit:cover;border-radius:10px;margin-bottom:18px}
+  .service ul{margin:12px 0 0 18px;color:var(--muted);font-size:.95rem}
+
+  /* Process */
+  .process{background:var(--navy);color:#fff}
+  .process h2{color:#fff}.process .lead{color:#cfd8e3}
+  .steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:step}
+  .step{background:var(--navy-2);border-radius:var(--radius);padding:28px}
+  .step::before{counter-increment:step;content:"0" counter(step);display:block;font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:8px}
+  .step h3{color:#fff;margin-bottom:6px;font-size:1.1rem}
+  .step p{color:#cfd8e3;font-size:.95rem}
+
+  /* Portfolio before/after */
+  .ba{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);user-select:none;touch-action:none}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ba .after{clip-path:inset(0 0 0 50%)}
+  .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+  .ba .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba .tag{position:absolute;top:12px;padding:4px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-size:.8rem;font-weight:600;pointer-events:none}
+  .ba .tag.l{left:12px}.ba .tag.r{right:12px}
+  .caption{margin-top:12px;font-weight:600}
+  .caption small{display:block;color:var(--muted);font-weight:400}
+
+  /* Testimonials */
+  .testimonials{background:var(--bg-soft)}
+  .quote{position:relative}
+  .quote .stars{color:#f4b400;letter-spacing:2px;margin-bottom:10px}
+  .quote p{font-style:italic;color:var(--ink);margin-bottom:16px}
+  .quote .who{font-weight:600;color:var(--navy)}
+  .quote .who small{display:block;color:var(--muted);font-weight:400}
+
+  /* Contact */
+  .contact-wrap{display:grid;gap:40px;grid-template-columns:1fr 1.2fr;align-items:start}
+  @media(max-width:860px){.contact-wrap{grid-template-columns:1fr}}
+  .info p{margin-bottom:14px;color:var(--muted)}
+  .info strong{color:var(--navy);display:block}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  .row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--navy)}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cfd6df;border-radius:9px;font:inherit;background:#fff;margin-bottom:16px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  .checks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:16px}
+  .checks label{display:flex;align-items:center;gap:8px;font-weight:400}
+  .checks input{width:auto;margin:0}
+  .note{font-size:.85rem;color:var(--muted);margin-top:10px}
+  .success{display:none;background:#e8f7ee;border:1px solid #9ad7b3;color:#1b5e3a;padding:18px;border-radius:10px;margin-top:16px}
+
+  /* CTA band */
+  .cta{background:var(--accent);color:#fff;text-align:center;padding:60px 0}
+  .cta h2{color:#fff}.cta p{margin-bottom:22px;opacity:.95}
+  .cta .btn{background:#fff;color:var(--accent-dark)}
+
+  footer{background:var(--navy);color:#cfd8e3;padding:40px 0;font-size:.92rem}
+  footer .cols{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:#fff;text-decoration:none}
+
+  .sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;padding:12px 16px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  .sticky-cta .btn{width:100%;text-align:center}
+  @media(max-width:700px){.sticky-cta{display:block}body{padding-bottom:70px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top"><span>🖌</span>Prime Coat Painting</a>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#portfolio">Before &amp; After</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary btn-head" href="#contact">Request a Free Quote</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <h1>Craftsmanship that transforms your home. Punctual, tidy, hassle-free.</h1>
+    <p>Premium residential painting by a local team with years of proven experience. Flawless finishes, meticulous preparation and a spotless workspace when we leave.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">Request a Free Quote</a>
+      <a class="btn btn-outline" href="#services">Explore Our Services</a>
+    </div>
+    <div class="trust">
+      <div><b>✔</b> Free on-site inspection</div>
+      <div><b>✔</b> Transparent quotes, zero hidden fees</div>
+      <div><b>✔</b> Premium long-lasting paints</div>
+      <div><b>✔</b> Fully insured &amp; local</div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="container">
+    <h2>Why homeowners trust us</h2>
+    <p class="lead">Inviting a contractor into your home requires trust. Our core values are built around earning it, every single day.</p>
+    <div class="grid grid-4">
+      <div class="card"><div class="icon">💬</div><h3>Clear Communication</h3><p>One point of contact, straight answers and regular updates so you always know exactly what is happening and when.</p></div>
+      <div class="card"><div class="icon">⏱</div><h3>Absolute Punctuality</h3><p>We arrive when we say we will and finish on schedule. Your time is as valuable as the finish on your walls.</p></div>
+      <div class="card"><div class="icon">🧰</div><h3>Meticulous Preparation</h3><p>Sanding, filling, priming and masking done properly. Preparation is 70% of a finish that lasts for years.</p></div>
+      <div class="card"><div class="icon">✨</div><h3>Impeccably Clean</h3><p>Furniture, flooring and belongings are protected throughout, and every workspace is left tidy at the end of each day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2>Premium painting services for every need</h2>
+    <p class="lead">From a single room to a complete exterior restoration, we deliver top-tier results using premium paints from trusted brands.</p>
+    <div class="grid grid-3">
+      <div class="card service">
+        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=70" alt="Freshly painted interior living room">
+        <h3>Interior Painting</h3>
+        <p>Walls and ceilings finished with precision rolling and advanced airless spraying for an even, luxurious result.</p>
+        <ul><li>Walls, ceilings and feature walls</li><li>Airless spray for flawless ceilings</li><li>Low-odour, washable premium paints</li></ul>
+      </div>
+      <div class="card service">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=70" alt="Painted staircase and wooden door">
+        <h3>Woodwork Painting</h3>
+        <p>Detailed finishing of stairs, doors, skirting and window frames that brings out natural beauty and extends their life.</p>
+        <ul><li>Stairs, doors and window frames</li><li>Fine sanding and priming</li><li>Hard-wearing satin or gloss finishes</li></ul>
+      </div>
+      <div class="card service">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70" alt="Exterior of a freshly painted house">
+        <h3>Exterior Painting</h3>
+        <p>Ultimate weather protection for facades, eaves and joinery with resilient coatings that thrive against the harshest elements.</p>
+        <ul><li>Facades, eaves and joinery</li><li>Premium long-lasting exterior paints</li><li>Weather-resistant, UV-stable finishes</li></ul>
+      </div>
+      <div class="card service">
+        <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=800&q=70" alt="Wood repair on a window frame">
+        <h3>Wood Rot Repair</h3>
+        <p>Recognised experts in restoring damaged wood to its original strength, preventing further decay and costly replacements.</p>
+        <ul><li>Window sills, frames and doors</li><li>Epoxy-based structural repair</li><li>Sealed and repainted to last</li></ul>
+      </div>
+      <div class="card service">
+        <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=800&q=70" alt="Wallpapered feature wall">
+        <h3>Wallpapering &amp; Glass Fleece</h3>
+        <p>Specialised wallpapering, including the seamless application of modern glass fleece, adding texture and sophistication to any room.</p>
+        <ul><li>Seamless glass fleece application</li><li>Designer and textured wallpapers</li><li>Crack-bridging, paintable finishes</li></ul>
+      </div>
+      <div class="card service" style="justify-content:center;text-align:center;background:var(--bg-soft)">
+        <h3>Not sure what you need?</h3>
+        <p style="margin:10px 0 20px">We'll inspect your property for free and advise on the best approach, with no obligation.</p>
+        <a class="btn btn-dark" href="#contact">Book a Free Inspection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="container">
+    <h2>Our step-by-step process</h2>
+    <p class="lead">Designed from start to finish to guarantee your satisfaction and a completely hassle-free experience.</p>
+    <div class="steps">
+      <div class="step"><h3>Free On-Site Inspection</h3><p>We visit your home, assess the surfaces and discuss your wishes, colours and timing.</p></div>
+      <div class="step"><h3>Transparent Quote</h3><p>A clear, itemised quote with zero hidden fees. The price we quote is the price you pay.</p></div>
+      <div class="step"><h3>Careful Protection</h3><p>Before any work begins, we protect your furniture, flooring and belongings completely.</p></div>
+      <div class="step"><h3>Expert Execution</h3><p>Meticulous preparation and premium materials applied by experienced craftsmen, on schedule.</p></div>
+      <div class="step"><h3>Final Walkthrough</h3><p>We inspect every detail together with you to ensure expectations are not just met, but exceeded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <h2>Before &amp; after</h2>
+    <p class="lead">Drag the slider to see the transformation. Real projects, real homes.</p>
+    <div class="grid grid-3">
+      <div>
+        <div class="ba">
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=60&sat=-100&blur=1" alt="Living room before painting">
+          <img class="after" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=70" alt="Living room after painting">
+          <span class="tag l">Before</span><span class="tag r">After</span><div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider">
+        </div>
+        <p class="caption">Living Room Refresh<small>Interior walls &amp; ceiling, airless sprayed</small></p>
+      </div>
+      <div>
+        <div class="ba">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=60&sat=-100&blur=1" alt="House exterior before painting">
+          <img class="after" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=70" alt="House exterior after painting">
+          <span class="tag l">Before</span><span class="tag r">After</span><div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider">
+        </div>
+        <p class="caption">Full Exterior Restoration<small>Facade, eaves &amp; joinery with wood rot repair</small></p>
+      </div>
+      <div>
+        <div class="ba">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=60&sat=-100&blur=1" alt="Bedroom before wallpapering">
+          <img class="after" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=70" alt="Bedroom after wallpapering">
+          <span class="tag l">Before</span><span class="tag r">After</span><div class="handle"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after slider">
+        </div>
+        <p class="caption">Master Bedroom<small>Glass fleece &amp; painted woodwork</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <h2>What our customers say</h2>
+    <p class="lead">Strong word of mouth is how we have grown. Here is why local homeowners recommend us.</p>
+    <div class="grid grid-3">
+      <div class="card quote"><div class="stars">★★★★★</div><p>"They arrived exactly on time every day, covered everything carefully and left the house cleaner than they found it. The finish on our ceilings is flawless."</p><div class="who">Sarah &amp; Tom M.<small>Interior painting, 4-bedroom family home</small></div></div>
+      <div class="card quote"><div class="stars">★★★★★</div><p>"Our window frames were rotting and we feared replacement. They repaired and repainted them beautifully at a fraction of the cost. Honest, transparent quote too."</p><div class="who">Linda K.<small>Wood rot repair &amp; exterior painting</small></div></div>
+      <div class="card quote"><div class="stars">★★★★★</div><p>"Communication was superb from the first inspection to the final walkthrough. The glass fleece in our hallway looks stunning. Highly recommended."</p><div class="who">James R.<small>Wallpapering &amp; woodwork</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-wrap">
+    <div class="info">
+      <h2>Request your free quote</h2>
+      <p>Tell us a little about your project and we will get back to you within one working day to arrange your free, no-obligation on-site inspection.</p>
+      <p><strong>Phone</strong><a href="tel:+10000000000">+1 (000) 000-0000</a></p>
+      <p><strong>Email</strong><a href="mailto:hello@primecoatpainting.example">hello@primecoatpainting.example</a></p>
+      <p><strong>Service Area</strong>Local homeowners within 30 miles of our workshop</p>
+      <p><strong>Hours</strong>Mon to Fri 7:30 to 18:00, Sat by appointment</p>
+    </div>
+    <form id="quoteForm" novalidate>
+      <div class="row">
+        <div><label for="name">Full name *</label><input id="name" name="name" required placeholder="Jane Doe"></div>
+        <div><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" required placeholder="+1 555 123 4567"></div>
+      </div>
+      <div class="row">
+        <div><label for="email">Email *</label><input id="email" name="email" type="email" required placeholder="jane@example.com"></div>
+        <div><label for="postcode">Postcode / City</label><input id="postcode" name="postcode" placeholder="Your area"></div>
+      </div>
+      <label>Services you're interested in</label>
+      <div class="checks">
+        <label><input type="checkbox" name="service" value="Interior painting"> Interior painting</label>
+        <label><input type="checkbox" name="service" value="Woodwork painting"> Woodwork painting</label>
+        <label><input type="checkbox" name="service" value="Exterior painting"> Exterior painting</label>
+        <label><input type="checkbox" name="service" value="Wood rot repair"> Wood rot repair</label>
+        <label><input type="checkbox" name="service" value="Wallpapering / glass fleece"> Wallpapering / glass fleece</label>
+      </div>
+      <label for="timing">When would you like to start?</label>
+      <select id="timing" name="timing">
+        <option>As soon as possible</option><option>Within 1 to 3 months</option><option>3 to 6 months</option><option>Just exploring options</option>
+      </select>
+      <label for="message">Project details</label>
+      <textarea id="message" name="message" rows="4" placeholder="Rooms, surfaces, approximate size, anything we should know..."></textarea>
+      <button class="btn btn-primary" type="submit" style="width:100%">Request My Free Quote</button>
+      <p class="note">No obligation. We never share your details.</p>
+      <div class="success" id="success">Thank you! Your request has been received. We will contact you within one working day to arrange your free inspection.</div>
+    </form>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Ready to transform your home?</h2>
+    <p>Book your free on-site inspection today and receive a transparent quote with zero hidden fees.</p>
+    <a class="btn" href="#contact">Request a Free Quote</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container cols">
+    <div><strong style="color:#fff">Prime Coat Painting</strong><br>Residential painting specialists. Fully insured.</div>
+    <div><a href="#services">Services</a> · <a href="#process">Process</a> · <a href="#portfolio">Portfolio</a> · <a href="#testimonials">Reviews</a> · <a href="#contact">Contact</a></div>
+    <div>© <span id="year"></span> Prime Coat Painting. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a class="btn btn-primary" href="#contact">Request a Free Quote</a></div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function toggleMenu(){
+    const m=document.getElementById('menu'), b=document.querySelector('.burger');
+    const open=m.classList.toggle('open'); b.setAttribute('aria-expanded',open);
+  }
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+  // Before/after sliders
+  document.querySelectorAll('.ba').forEach(box=>{
+    const range=box.querySelector('input'), after=box.querySelector('.after'), handle=box.querySelector('.handle');
+    const update=()=>{after.style.clipPath=`inset(0 0 0 ${range.value}%)`;handle.style.left=range.value+'%';};
+    range.addEventListener('input',update); update();
+  });
+
+  // Contact form: client-side validation + mailto fallback.
+  // Replace the handler body with a fetch() to your form endpoint (e.g. Formspree, Netlify Forms) for production.
+  const form=document.getElementById('quoteForm');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    let valid=true;
+    form.querySelectorAll('[required]').forEach(f=>{
+      const ok=f.value.trim()!=='' && (f.type!=='email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));
+      f.style.borderColor=ok?'#cfd6df':'#d33'; if(!ok) valid=false;
+    });
+    if(!valid) return;
+    const data=new FormData(form);
+    const services=data.getAll('service').join(', ')||'Not specified';
+    const body=`Name: ${data.get('name')}\nPhone: ${data.get('phone')}\nEmail: ${data.get('email')}\nArea: ${data.get('postcode')}\nServices: ${services}\nTiming: ${data.get('timing')}\n\n${data.get('message')}`;
+    window.location.href='mailto:hello@primecoatpainting.example?subject='+encodeURIComponent('Free quote request from '+data.get('name'))+'&body='+encodeURIComponent(body);
+    document.getElementById('success').style.display='block';
+    form.reset();
+  });
+</script>
+</body>
+</html>
