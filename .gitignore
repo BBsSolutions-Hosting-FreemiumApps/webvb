@@ -1,3 +1,10 @@
 node_modules/
 .DS_Store
 *.log
+
+# Wordt gebouwd uit inhoud.json (npm run build of de publicatie-workflow)
+site/index.html
+site/en/
+site/inhoud.json
+site/sitemap.xml
+site/robots.txt

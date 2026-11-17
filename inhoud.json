@@ -1,0 +1,955 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "name": "BenBuilds Solutions",
+    "url": "https://bbss.to",
+    "tagline": {
+      "nl": "De digitale fundering voor jouw succes.",
+      "en": "The digital foundation for your success."
+    },
+    "email": "b-t-w.top@proton.me",
+    "whatsapp": "31634001904",
+    "phone": "+31634001904",
+    "phoneDisplay": "06 34 00 19 04",
+    "form": {
+      "ajaxEndpoint": "https://formsubmit.co/ajax/24a36fb3542b7dc20b50d0f1b1fe6096",
+      "fallbackAction": "https://formsubmit.co/24a36fb3542b7dc20b50d0f1b1fe6096"
+    },
+    "priceCap": 6600,
+    "rating": {
+      "score": 5,
+      "customers": 10
+    }
+  },
+  "style": {
+    "accent": "midnight",
+    "mode": "dark",
+    "logo": ""
+  },
+  "catalog": {
+    "packages": [
+      {
+        "id": "none",
+        "price": 0,
+        "included": 0,
+        "name": {
+          "nl": "Geen fundering",
+          "en": "No foundation"
+        },
+        "tagline": {
+          "nl": "Alleen losse modules",
+          "en": "Standalone modules only"
+        }
+      },
+      {
+        "id": "start",
+        "price": 800,
+        "included": 1,
+        "name": {
+          "nl": "Start",
+          "en": "Start"
+        },
+        "tagline": {
+          "nl": "Snel en voordelig online",
+          "en": "Online fast and affordably"
+        },
+        "features": {
+          "nl": [
+            "Online visitekaartje: één strakke pagina met je gegevens en een contactknop",
+            "1 module naar keuze inbegrepen",
+            "Veilige, snelle hosting met SSL en dagelijkse back-ups"
+          ],
+          "en": [
+            "Online business card: one clean page with your details and a contact button",
+            "1 module of your choice included",
+            "Secure, fast hosting with SSL and daily backups"
+          ]
+        }
+      },
+      {
+        "id": "basis",
+        "price": 1600,
+        "included": 2,
+        "name": {
+          "nl": "Basis",
+          "en": "Basic"
+        },
+        "tagline": {
+          "nl": "Voor de actieve ondernemer",
+          "en": "For the active entrepreneur"
+        },
+        "features": {
+          "nl": [
+            "Website van één pagina met al je diensten en foto's",
+            "2 modules naar keuze inbegrepen",
+            "Slimme online agenda: klanten plannen zelf een afspraak"
+          ],
+          "en": [
+            "One-page website with all your services and photos",
+            "2 modules of your choice included",
+            "Smart online calendar: clients book their own appointments"
+          ]
+        }
+      },
+      {
+        "id": "groei",
+        "price": 2400,
+        "included": 3,
+        "popular": true,
+        "name": {
+          "nl": "Groei",
+          "en": "Growth"
+        },
+        "tagline": {
+          "nl": "Automatiseer en schaal op",
+          "en": "Automate and scale up"
+        },
+        "features": {
+          "nl": [
+            "Alles uit Basis",
+            "3 modules naar keuze inbegrepen",
+            "Meerdere pagina's, zoals over ons, diensten en contact"
+          ],
+          "en": [
+            "Everything in Basic",
+            "3 modules of your choice included",
+            "Multiple pages, such as about, services and contact"
+          ]
+        }
+      },
+      {
+        "id": "plus",
+        "price": 3600,
+        "included": 4,
+        "name": {
+          "nl": "Plus",
+          "en": "Plus"
+        },
+        "tagline": {
+          "nl": "Maximale controle en bereik",
+          "en": "Maximum control and reach"
+        },
+        "features": {
+          "nl": [
+            "Alles uit Groei",
+            "4 modules naar keuze inbegrepen",
+            "WhatsApp-berichten en klantenoverzicht (CRM)"
+          ],
+          "en": [
+            "Everything in Growth",
+            "4 modules of your choice included",
+            "WhatsApp messaging and client overview (CRM)"
+          ]
+        }
+      }
+    ],
+    "modules": [
+      {
+        "id": "agenda",
+        "price": 422,
+        "name": {
+          "nl": "Slimme agenda",
+          "en": "Smart calendar"
+        },
+        "short": {
+          "nl": "Agenda",
+          "en": "Calendar"
+        },
+        "desc": {
+          "nl": "Klanten kiezen zelf een datum en tijd op je site. De afspraak staat meteen in je agenda en ze krijgen een herinnering per sms.",
+          "en": "Clients pick a date and time on your site. The appointment lands in your calendar straight away and they get an SMS reminder."
+        }
+      },
+      {
+        "id": "newsletter",
+        "price": 422,
+        "name": {
+          "nl": "Nieuwsbrieven en e-mail",
+          "en": "Newsletters and email"
+        },
+        "short": {
+          "nl": "Nieuws\u00adbrief",
+          "en": "News\u00adletter"
+        },
+        "desc": {
+          "nl": "Stuur al je klanten in één keer een nieuwsbrief of aanbieding, zonder iedereen apart te mailen.",
+          "en": "Send all your clients a newsletter or offer in one go, without emailing everyone separately."
+        }
+      },
+      {
+        "id": "forms",
+        "price": 422,
+        "name": {
+          "nl": "Slimme formulieren",
+          "en": "Smart forms"
+        },
+        "short": {
+          "nl": "Formu\u00adlieren",
+          "en": "Forms"
+        },
+        "desc": {
+          "nl": "Zet een contactformulier, enquête of bestelformulier op je site en verzamel gegevens zonder gedoe.",
+          "en": "Add a contact form, survey or order form to your site and collect details without the hassle."
+        }
+      },
+      {
+        "id": "reviews",
+        "price": 422,
+        "name": {
+          "nl": "5-sterrenmagneet",
+          "en": "5-star magnet"
+        },
+        "short": {
+          "nl": "Reviews",
+          "en": "Reviews"
+        },
+        "desc": {
+          "nl": "Na een aankoop of afspraak vraagt het systeem je klant automatisch om een Google-review.",
+          "en": "After a purchase or appointment, the system automatically asks your client for a Google review."
+        }
+      },
+      {
+        "id": "crm",
+        "price": 844,
+        "name": {
+          "nl": "Klantenoverzicht (CRM)",
+          "en": "Client overview (CRM)"
+        },
+        "short": {
+          "nl": "CRM",
+          "en": "CRM"
+        },
+        "desc": {
+          "nl": "Een digitaal prikbord met al je (potentiële) klanten. Sleep ze naar de volgende fase en zie direct wie waar staat.",
+          "en": "A digital board with all your (potential) clients. Drag them to the next stage and see at a glance where everyone stands."
+        }
+      },
+      {
+        "id": "social",
+        "price": 844,
+        "name": {
+          "nl": "Social media planner",
+          "en": "Social media planner"
+        },
+        "short": {
+          "nl": "Socials",
+          "en": "Socials"
+        },
+        "desc": {
+          "nl": "Zet in één middag je posts voor de hele maand klaar. Ze verschijnen automatisch op Facebook, Instagram, LinkedIn en TikTok.",
+          "en": "Prepare a whole month of posts in one afternoon. They go out automatically on Facebook, Instagram, LinkedIn and TikTok."
+        }
+      },
+      {
+        "id": "widgets-basis",
+        "price": 844,
+        "name": {
+          "nl": "Website-widgets (basis)",
+          "en": "Website widgets (basic)"
+        },
+        "short": {
+          "nl": "Widgets",
+          "en": "Widgets"
+        },
+        "desc": {
+          "nl": "Kies 4 widgets: Google-reviews, Instagram-feed, fotogalerij of slideshow, afteltimer, FAQ en social-iconen.",
+          "en": "Choose 4 widgets: Google reviews, Instagram feed, photo gallery or slideshow, countdown timer, FAQ and social icons."
+        }
+      },
+      {
+        "id": "sales-pages",
+        "price": 844,
+        "name": {
+          "nl": "Verkooppagina's",
+          "en": "Sales pages"
+        },
+        "short": {
+          "nl": "Funnels",
+          "en": "Funnels"
+        },
+        "desc": {
+          "nl": "Pagina's met één doel: bezoekers stap voor stap naar een aankoop of aanvraag leiden.",
+          "en": "Pages with a single goal: guiding visitors step by step to a purchase or enquiry."
+        }
+      },
+      {
+        "id": "inbox",
+        "price": 1266,
+        "name": {
+          "nl": "Alle berichten op één plek",
+          "en": "All messages in one place"
+        },
+        "short": {
+          "nl": "Inbox",
+          "en": "Inbox"
+        },
+        "desc": {
+          "nl": "Berichten uit Instagram, Facebook, e-mail, Google-reviews en sms komen binnen in één centrale inbox.",
+          "en": "Messages from Instagram, Facebook, email, Google reviews and SMS arrive in one central inbox."
+        }
+      },
+      {
+        "id": "learning",
+        "price": 1266,
+        "name": {
+          "nl": "Online leeromgeving",
+          "en": "Online learning platform"
+        },
+        "short": {
+          "nl": "Cur\u00adsussen",
+          "en": "Courses"
+        },
+        "desc": {
+          "nl": "Verkoop je eigen videocursussen of bouw een besloten community waar je klanten op inloggen.",
+          "en": "Sell your own video courses or build a private community your clients log in to."
+        }
+      },
+      {
+        "id": "widgets-plus",
+        "price": 1266,
+        "name": {
+          "nl": "Website-widgets (plus)",
+          "en": "Website widgets (plus)"
+        },
+        "short": {
+          "nl": "Widgets plus",
+          "en": "Widgets plus"
+        },
+        "desc": {
+          "nl": "Kies 8 widgets, waaronder een AI-chatbot, testimonial-slider, gecombineerde reviews (Google, Trustpilot, Airbnb) en pop-ups.",
+          "en": "Choose 8 widgets, including an AI chatbot, testimonial slider, combined reviews (Google, Trustpilot, Airbnb) and pop-ups."
+        }
+      },
+      {
+        "id": "builder",
+        "price": 1266,
+        "name": {
+          "nl": "Websitemaker",
+          "en": "Website builder"
+        },
+        "short": {
+          "nl": "Site\u00adbouwer",
+          "en": "Site builder"
+        },
+        "desc": {
+          "nl": "Pas zelf pagina's aan of voeg ze toe met slepen en klikken, zonder technische kennis.",
+          "en": "Edit or add pages yourself with drag and drop, no technical knowledge needed."
+        }
+      },
+      {
+        "id": "whatsapp",
+        "price": 1688,
+        "name": {
+          "nl": "WhatsApp-automatisering",
+          "en": "WhatsApp automation"
+        },
+        "short": {
+          "nl": "WhatsApp",
+          "en": "WhatsApp"
+        },
+        "desc": {
+          "nl": "Stuur automatisch bevestigingen, antwoorden en acties via WhatsApp naar je klanten.",
+          "en": "Automatically send confirmations, replies and promotions to your clients via WhatsApp."
+        }
+      },
+      {
+        "id": "widgets-pro",
+        "price": 1688,
+        "name": {
+          "nl": "Website-widgets (pro)",
+          "en": "Website widgets (pro)"
+        },
+        "short": {
+          "nl": "Widgets pro",
+          "en": "Widgets pro"
+        },
+        "desc": {
+          "nl": "Kies 16 widgets: AI-chatbot, rad van fortuin, WhatsApp-knop, videogalerij, audiospeler, rekentools en alle reviewkanalen.",
+          "en": "Choose 16 widgets: AI chatbot, prize wheel, WhatsApp button, video gallery, audio player, calculators and all review channels."
+        }
+      }
+    ],
+    "extras": [
+      {
+        "id": "wp-plugins",
+        "price": 140,
+        "name": {
+          "nl": "Premium WordPress-plugins",
+          "en": "Premium WordPress plugins"
+        },
+        "short": {
+          "nl": "WP-plugins",
+          "en": "WP plugins"
+        },
+        "desc": {
+          "nl": "Proefversies van premium WordPress-plugins via Worldpressit. Gefactureerd als € 4,22 per kwartaal per plugin.",
+          "en": "Trial versions of premium WordPress plugins via Worldpressit. Billed at € 4.22 per quarter per plugin."
+        }
+      },
+      {
+        "id": "ai-agent",
+        "price": 2533,
+        "name": {
+          "nl": "AI-telefoon- en chatassistent",
+          "en": "AI phone and chat assistant"
+        },
+        "short": {
+          "nl": "AI-assis\u00adtent",
+          "en": "AI assis\u00adtant"
+        },
+        "desc": {
+          "nl": "Neemt 24/7 de telefoon op, stuurt bij een gemiste oproep een sms, beantwoordt vragen in de chat en plant afspraken in.",
+          "en": "Answers the phone 24/7, follows up missed calls by SMS, answers chat questions and books appointments."
+        }
+      }
+    ],
+    "defaultSelection": {
+      "packageId": "basis",
+      "moduleIds": [
+        "agenda",
+        "crm"
+      ],
+      "extraIds": []
+    }
+  },
+  "faq": {
+    "nl": [
+      {
+        "q": "Wat is een module en wat kost het?",
+        "a": "Een module is een extra functie op je website, zoals een online agenda of een nieuwsbrief. Losse modules kosten vanaf {lowest} per maand. In elk pakket zitten 1 tot 4 modules inbegrepen."
+      },
+      {
+        "q": "Zit ik vast aan een lang contract?",
+        "a": "Nee. Elk pakket is per kwartaal (3 maanden) opzegbaar of aan te passen. Je zit nooit vast aan een jaarcontract."
+      },
+      {
+        "q": "Kan ik later upgraden of modules toevoegen?",
+        "a": "Ja. Begin met Start, Basis, Groei of Plus en breid uit wanneer je wilt. Voor je pakket en modules samen betaal je nooit meer dan {cap} per maand."
+      },
+      {
+        "q": "Hoe werken hulp en onderhoud?",
+        "a": "Stuur een berichtje via WhatsApp of e-mail en wij lossen het op. Elke week houden we je systemen up-to-date, beveiligd en snel."
+      },
+      {
+        "q": "Hoe snel staat mijn website of module online?",
+        "a": "Zodra we je wensen, teksten en foto's hebben, staat je nieuwe website of module gemiddeld binnen 3 tot 5 werkdagen online."
+      },
+      {
+        "q": "Zijn mijn gegevens en die van mijn klanten veilig?",
+        "a": "Ja. We werken met beveiligde SSL-verbindingen, dagelijkse automatische back-ups en moderne versleuteling. Alle formulieren en CRM-functies voldoen aan de AVG."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is a module and what does it cost?",
+        "a": "A module is an extra feature on your website, such as an online booking calendar or a newsletter. Individual modules start at {lowest} a month. Every package includes 1 to 4 modules."
+      },
+      {
+        "q": "Am I tied to a long contract?",
+        "a": "No. Every package can be cancelled or changed per quarter (3 months). You are never locked into an annual contract."
+      },
+      {
+        "q": "Can I upgrade or add modules later?",
+        "a": "Yes. Start with Start, Basic, Growth or Plus and expand whenever you like. For your package and modules combined you never pay more than {cap} a month."
+      },
+      {
+        "q": "How do support and maintenance work?",
+        "a": "Send a message via WhatsApp or email and we fix it. Every week we keep your systems up to date, secure and fast."
+      },
+      {
+        "q": "How soon will my website or module be online?",
+        "a": "Once we have your wishes, texts and photos, your new website or module is online within 3 to 5 working days on average."
+      },
+      {
+        "q": "Is my data and my clients’ data safe?",
+        "a": "Yes. We use secure SSL connections, daily automatic backups and modern encryption. All forms and CRM features comply with the GDPR."
+      }
+    ]
+  },
+  "copy": {
+    "nl": {
+      "meta": {
+        "title": "BenBuilds Solutions | Website en slimme automatisering vanaf € 8 per maand",
+        "description": "Een snelle website met slimme modules zoals een online agenda, automatische reviewverzoeken en WhatsApp-berichten. Vanaf € 8 per maand, per kwartaal opzegbaar.",
+        "ogTitle": "BenBuilds Solutions: de digitale fundering voor jouw succes",
+        "locale": "nl_NL"
+      },
+      "skip": "Naar de inhoud",
+      "nav": {
+        "diensten": "Diensten",
+        "pakketten": "Pakketten",
+        "calculator": "Calculator",
+        "werkwijze": "Werkwijze",
+        "vragen": "Vragen",
+        "contact": "Contact"
+      },
+      "header": {
+        "home": "BenBuilds Solutions, naar het begin van de pagina",
+        "primaryNav": "Hoofdmenu",
+        "cta": "Gratis adviesgesprek",
+        "textSize": "Lees groter",
+        "textSizeState": [
+          "Tekstgrootte normaal",
+          "Tekstgrootte groter",
+          "Tekstgrootte grootst"
+        ],
+        "settings": "Instellingen",
+        "menu": "Menu",
+        "close": "Sluiten"
+      },
+      "hero": {
+        "title": "Minder zelf doen, meer automatisch.",
+        "lead": "We bouwen je website en zetten er slimme modules op: een online agenda, automatische reviewverzoeken, nieuwsbrieven of WhatsApp-berichten. Jij onderneemt, wij regelen de techniek.",
+        "price": "Vanaf {price} per maand, per kwartaal opzegbaar.",
+        "primary": "Stel je pakket samen",
+        "secondary": "Plan een gratis adviesgesprek",
+        "rating": "{score} uit 5",
+        "ratingNote": "op basis van reviews",
+        "customers": "{n} tevreden klanten",
+        "support": "Snelle, persoonlijke support",
+        "caption": "Voorbeeld: fundering Basis met slimme agenda en klantenoverzicht, allebei inbegrepen. Uitbreiden kan altijd.",
+        "ghosts": {
+          "reviews": "Reviews",
+          "whatsapp": "WhatsApp"
+        }
+      },
+      "services": {
+        "title": "Wat we voor je regelen",
+        "intro": "Eén partij voor je website, je automatisering en het onderhoud. Je hoeft geen drie bedrijven meer in te huren voor je site, je e-mails en je techniek.",
+        "items": [
+          {
+            "icon": "monitor",
+            "title": "Webdesign op maat",
+            "text": "Een snelle, moderne website in jouw huisstijl die op elk apparaat goed werkt. Gemaakt om van bezoekers klanten te maken."
+          },
+          {
+            "icon": "workflow",
+            "title": "Groeitools en automatisering",
+            "text": "Automatische e-mails, herinneringen, een afsprakenplanner en een klantenoverzicht. Ze nemen het herhaalwerk over, zodat jij uren per week overhoudt."
+          },
+          {
+            "icon": "cable",
+            "title": "Koppelingen en funnels",
+            "text": "We koppelen je formulieren, agenda, WhatsApp, nieuwsbrief en betaalsystemen zoals iDEAL aan elkaar. Gegevens overtypen hoeft niet meer."
+          },
+          {
+            "icon": "shield",
+            "title": "Onderhoud, beveiliging en support",
+            "text": "Snelle hosting, SSL, wekelijkse updates en dagelijkse back-ups. Loopt er iets vast of wil je iets aanpassen? Eén berichtje is genoeg."
+          }
+        ]
+      },
+      "packages": {
+        "title": "Kies je fundering",
+        "intro": "Elk pakket bevat hosting, beveiliging en een aantal modules naar keuze. Alle pakketten zijn per kwartaal opzegbaar.",
+        "popular": "Meest gekozen",
+        "perMonth": "per maand",
+        "choose": "Kies {name}",
+        "capNote": "Je betaalt nooit meer dan {cap} per maand voor je pakket en modules samen. Losse extra's, zoals de AI-assistent, komen daar bovenop."
+      },
+      "calculator": {
+        "title": "Stel je pakket samen",
+        "intro": "Kies een fundering en de modules die je wilt. De duurste modules vallen automatisch binnen je pakket.",
+        "step1": "1. Kies een fundering",
+        "step2": "2. Kies je modules",
+        "step3": "3. Losse extra's",
+        "step3Hint": "Deze vallen buiten het plafond van {cap} per maand.",
+        "includedNone": "Alleen losse modules",
+        "includedOne": "1 module inbegrepen",
+        "includedMany": "{n} modules inbegrepen",
+        "selected": "{n} gekozen",
+        "slotsLeftOne": "Nog 1 module gratis in je pakket.",
+        "slotsLeftMany": "Nog {n} modules gratis in je pakket.",
+        "included": "inbegrepen",
+        "perMonthShort": "p/m",
+        "blueprint": "Jouw bouwtekening",
+        "foundationLine": "Fundering {name}",
+        "noFoundation": "Geen fundering",
+        "modulesLine": "Modules ({n})",
+        "includedLine": "Inbegrepen in je pakket",
+        "capLine": "Plafondkorting",
+        "extrasLine": "Losse extra's",
+        "total": "Totaal per maand",
+        "savings": "Je bespaart {amount} per maand.",
+        "capReached": "Je zit op het plafond: extra modules kosten je niets meer.",
+        "cta": "Vraag dit pakket aan",
+        "reset": "Opnieuw beginnen",
+        "noscript": "Zet JavaScript aan om je prijs direct te laten berekenen. Je kunt je keuze ook in het contactformulier zetten.",
+        "barTotal": "Totaal",
+        "barView": "Bekijk overzicht",
+        "live": "Totaal {amount} per maand"
+      },
+      "drawing": {
+        "foundationOf": "Fundering {name}",
+        "noFoundation": "Geen fundering",
+        "included": "incl.",
+        "legendIncluded": "Inbegrepen",
+        "legendPaid": "Los betaald",
+        "legendExtra": "Extra, buiten plafond",
+        "perMonth": "per maand",
+        "outsideCap": "buiten plafond",
+        "empty": "Nog geen modules gekozen",
+        "later": "later"
+      },
+      "quoteText": {
+        "included": "inbegrepen",
+        "extras": "Extra's",
+        "total": "Totaal",
+        "perMonth": "per maand",
+        "save": "je bespaart",
+        "noModules": "geen modules"
+      },
+      "process": {
+        "title": "Zo werken we",
+        "intro": "Van eerste bericht tot werkende website in vier stappen.",
+        "steps": [
+          {
+            "title": "Kennismaken",
+            "text": "Je stuurt een aanvraag of een WhatsApp-bericht. Binnen 24 uur nemen we persoonlijk contact op om je wensen door te nemen."
+          },
+          {
+            "title": "Aanleveren",
+            "text": "Je stuurt je teksten, foto's en wensen. Wij maken het ontwerp en richten je modules in."
+          },
+          {
+            "title": "Online",
+            "text": "Gemiddeld staat je website of module binnen 3 tot 5 werkdagen online."
+          },
+          {
+            "title": "Onderhoud",
+            "text": "Elke week houden we alles up-to-date, beveiligd en snel. Iets aanpassen? Stuur een berichtje."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Vraag een gratis adviesgesprek aan",
+        "intro": "Laat je gegevens achter. We nemen binnen 24 uur persoonlijk contact met je op.",
+        "chosen": "Je samengestelde pakket",
+        "change": "Aanpassen",
+        "name": "Naam",
+        "namePlaceholder": "Bijv. Jan de Vries",
+        "email": "E-mailadres",
+        "emailPlaceholder": "jouwnaam@bedrijf.nl",
+        "phone": "Telefoonnummer",
+        "phonePlaceholder": "06 12345678",
+        "message": "Wensen of opmerkingen",
+        "optional": "optioneel",
+        "messagePlaceholder": "Vertel kort wat je zoekt…",
+        "submit": "Verstuur aanvraag",
+        "sending": "Aanvraag wordt verstuurd…",
+        "preview": "Bekijk de bevestigingsmail",
+        "note": "Je aanvraag gaat rechtstreeks naar {email}. Je krijgt meteen een bevestiging per e-mail.",
+        "errors": {
+          "nameMissing": "Vul je naam in.",
+          "emailMissing": "Vul je e-mailadres in.",
+          "emailInvalid": "Vul een geldig e-mailadres in, zoals naam@bedrijf.nl.",
+          "phoneMissing": "Vul je telefoonnummer in.",
+          "phoneInvalid": "Vul een geldig telefoonnummer in, zoals 06 12345678."
+        },
+        "successTitle": "Aanvraag verstuurd",
+        "successText": "Bedankt, {name}. Er is een bevestiging onderweg naar {email}. We nemen binnen 24 uur persoonlijk contact met je op.",
+        "again": "Nog een aanvraag versturen",
+        "failTitle": "Je aanvraag is niet verstuurd",
+        "failText": "Controleer je internetverbinding en probeer het opnieuw, of stuur je aanvraag via WhatsApp. Je gegevens staan nog in het formulier.",
+        "failWhatsapp": "Stuur via WhatsApp",
+        "direct": "Liever direct contact?",
+        "whatsapp": "WhatsApp",
+        "mail": "E-mail",
+        "call": "Bellen",
+        "internalSubject": "Nieuwe aanvraag via de website ({name})",
+        "packageField": "Pakket",
+        "noPackage": "Nog niet gekozen",
+        "noMessage": "Geen opmerkingen",
+        "whatsappRequest": "Hallo BenBuilds Solutions, ik wil graag een aanvraag doen.\n\nNaam: {name}\nE-mail: {email}\nTelefoon: {phone}\nPakket: {package}\nWensen: {message}",
+        "previewNote": "Dit is het voorbeeld in de editor: de aanvraag is niet echt verstuurd."
+      },
+      "mail": {
+        "title": "Voorbeeld van de bevestigingsmail",
+        "description": "Deze e-mail ontvang je automatisch nadat je je aanvraag hebt verstuurd.",
+        "to": "Aan",
+        "notFilled": "(nog niet ingevuld)",
+        "close": "Sluiten",
+        "body": "Beste {name},\n\nBedankt voor je aanvraag bij BenBuilds Solutions. We hebben je bericht goed ontvangen.\n\nJe aanvraag:\n- Naam: {name}\n- E-mailadres: {email}\n- Telefoonnummer: {phone}\n- Pakket: {package}\n- Wensen: {message}\n\nWe nemen binnen 24 uur persoonlijk contact met je op.\n\nMet vriendelijke groet,\nBenBuilds Solutions\nDe digitale fundering voor jouw succes"
+      },
+      "faq": {
+        "title": "Veelgestelde vragen",
+        "more": "Staat je vraag er niet bij?",
+        "moreLink": "Stuur ons een WhatsApp-bericht"
+      },
+      "footer": {
+        "nav": "Op deze site",
+        "contact": "Contact",
+        "rights": "© {year} {name}",
+        "switchTo": "English"
+      },
+      "settings": {
+        "title": "Instellingen",
+        "mode": "Weergave",
+        "modes": {
+          "dark": "Donker",
+          "light": "Licht",
+          "system": "Systeem"
+        },
+        "accent": "Kleur",
+        "accents": {
+          "midnight": "Midnight",
+          "emerald": "Emerald",
+          "ocean": "Ocean",
+          "amber": "Amber"
+        },
+        "size": "Tekstgrootte",
+        "sizes": [
+          "Normaal",
+          "Groter",
+          "Grootst"
+        ],
+        "language": "Taal",
+        "done": "Klaar"
+      },
+      "fab": "Stuur een WhatsApp-bericht",
+      "whatsappText": "Hallo BenBuilds Solutions, ik heb een vraag over jullie pakketten."
+    },
+    "en": {
+      "meta": {
+        "title": "BenBuilds Solutions | Website and smart automation from € 8 a month",
+        "description": "A fast website with smart modules such as an online booking calendar, automatic review requests and WhatsApp messages. From € 8 a month, cancel quarterly.",
+        "ogTitle": "BenBuilds Solutions: the digital foundation for your success",
+        "locale": "en_GB"
+      },
+      "skip": "Skip to content",
+      "nav": {
+        "diensten": "Services",
+        "pakketten": "Packages",
+        "calculator": "Calculator",
+        "werkwijze": "How we work",
+        "vragen": "FAQ",
+        "contact": "Contact"
+      },
+      "header": {
+        "home": "BenBuilds Solutions, back to the top of the page",
+        "primaryNav": "Main menu",
+        "cta": "Free consultation",
+        "textSize": "Larger text",
+        "textSizeState": [
+          "Text size normal",
+          "Text size larger",
+          "Text size largest"
+        ],
+        "settings": "Settings",
+        "menu": "Menu",
+        "close": "Close"
+      },
+      "hero": {
+        "title": "Do less yourself, automate more.",
+        "lead": "We build your website and add smart modules: an online booking calendar, automatic review requests, newsletters or WhatsApp messages. You run your business, we handle the tech.",
+        "price": "From {price} a month, cancel quarterly.",
+        "primary": "Build your package",
+        "secondary": "Book a free consultation",
+        "rating": "{score} out of 5",
+        "ratingNote": "based on reviews",
+        "customers": "{n} happy clients",
+        "support": "Fast, personal support",
+        "caption": "Example: the Basic foundation with smart calendar and client overview, both included. You can expand any time.",
+        "ghosts": {
+          "reviews": "Reviews",
+          "whatsapp": "WhatsApp"
+        }
+      },
+      "services": {
+        "title": "What we take care of",
+        "intro": "One partner for your website, your automation and maintenance. No need to hire three different companies for your site, your emails and your tech.",
+        "items": [
+          {
+            "icon": "monitor",
+            "title": "Custom web design",
+            "text": "A fast, modern website in your brand style that works well on every device. Built to turn visitors into clients."
+          },
+          {
+            "icon": "workflow",
+            "title": "Growth tools and automation",
+            "text": "Automatic emails, reminders, an appointment planner and a client overview. They take over repetitive work, so you gain hours every week."
+          },
+          {
+            "icon": "cable",
+            "title": "Integrations and funnels",
+            "text": "We connect your forms, calendar, WhatsApp, newsletter and payment systems such as iDEAL. No more copying data by hand."
+          },
+          {
+            "icon": "shield",
+            "title": "Maintenance, security and support",
+            "text": "Fast hosting, SSL, weekly updates and daily backups. Something stuck or want a change? One message is all it takes."
+          }
+        ]
+      },
+      "packages": {
+        "title": "Choose your foundation",
+        "intro": "Every package includes hosting, security and a number of modules of your choice. All packages can be cancelled quarterly.",
+        "popular": "Most popular",
+        "perMonth": "per month",
+        "choose": "Choose {name}",
+        "capNote": "You never pay more than {cap} a month for your package and modules combined. Optional extras, such as the AI assistant, come on top."
+      },
+      "calculator": {
+        "title": "Build your package",
+        "intro": "Choose a foundation and the modules you want. The most expensive modules are automatically covered by your package.",
+        "step1": "1. Choose a foundation",
+        "step2": "2. Choose your modules",
+        "step3": "3. Optional extras",
+        "step3Hint": "These are not covered by the {cap} monthly cap.",
+        "includedNone": "Standalone modules only",
+        "includedOne": "1 module included",
+        "includedMany": "{n} modules included",
+        "selected": "{n} selected",
+        "slotsLeftOne": "1 more module free in your package.",
+        "slotsLeftMany": "{n} more modules free in your package.",
+        "included": "included",
+        "perMonthShort": "/mo",
+        "blueprint": "Your blueprint",
+        "foundationLine": "{name} foundation",
+        "noFoundation": "No foundation",
+        "modulesLine": "Modules ({n})",
+        "includedLine": "Included in your package",
+        "capLine": "Cap discount",
+        "extrasLine": "Optional extras",
+        "total": "Total per month",
+        "savings": "You save {amount} a month.",
+        "capReached": "You have reached the cap: more modules cost you nothing extra.",
+        "cta": "Request this package",
+        "reset": "Start over",
+        "noscript": "Turn on JavaScript to calculate your price instantly. You can also describe your choice in the contact form.",
+        "barTotal": "Total",
+        "barView": "View summary",
+        "live": "Total {amount} per month"
+      },
+      "drawing": {
+        "foundationOf": "{name} foundation",
+        "noFoundation": "No foundation",
+        "included": "incl.",
+        "legendIncluded": "Included",
+        "legendPaid": "Paid separately",
+        "legendExtra": "Extra, outside cap",
+        "perMonth": "per month",
+        "outsideCap": "outside cap",
+        "empty": "No modules chosen yet",
+        "later": "later"
+      },
+      "quoteText": {
+        "included": "included",
+        "extras": "Extras",
+        "total": "Total",
+        "perMonth": "per month",
+        "save": "you save",
+        "noModules": "no modules"
+      },
+      "process": {
+        "title": "How we work",
+        "intro": "From first message to working website in four steps.",
+        "steps": [
+          {
+            "title": "Get acquainted",
+            "text": "You send a request or a WhatsApp message. Within 24 hours we contact you personally to go through your wishes."
+          },
+          {
+            "title": "Share your content",
+            "text": "You send your texts, photos and wishes. We create the design and set up your modules."
+          },
+          {
+            "title": "Online",
+            "text": "On average your website or module is online within 3 to 5 working days."
+          },
+          {
+            "title": "Maintenance",
+            "text": "Every week we keep everything up to date, secure and fast. Want a change? Send a message."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Request a free consultation",
+        "intro": "Leave your details. We will contact you personally within 24 hours.",
+        "chosen": "Your package",
+        "change": "Change",
+        "name": "Name",
+        "namePlaceholder": "e.g. Jane Smith",
+        "email": "Email address",
+        "emailPlaceholder": "you@company.com",
+        "phone": "Phone number",
+        "phonePlaceholder": "+31 6 12345678",
+        "message": "Wishes or comments",
+        "optional": "optional",
+        "messagePlaceholder": "Tell us briefly what you are looking for…",
+        "submit": "Send request",
+        "sending": "Sending request…",
+        "preview": "Preview the confirmation email",
+        "note": "Your request goes straight to {email}. You will receive a confirmation email right away.",
+        "errors": {
+          "nameMissing": "Enter your name.",
+          "emailMissing": "Enter your email address.",
+          "emailInvalid": "Enter a valid email address, like name@company.com.",
+          "phoneMissing": "Enter your phone number.",
+          "phoneInvalid": "Enter a valid phone number, like +31 6 12345678."
+        },
+        "successTitle": "Request sent",
+        "successText": "Thank you, {name}. A confirmation is on its way to {email}. We will contact you personally within 24 hours.",
+        "again": "Send another request",
+        "failTitle": "Your request was not sent",
+        "failText": "Check your internet connection and try again, or send your request via WhatsApp. Your details are still in the form.",
+        "failWhatsapp": "Send via WhatsApp",
+        "direct": "Prefer to talk directly?",
+        "whatsapp": "WhatsApp",
+        "mail": "Email",
+        "call": "Call",
+        "internalSubject": "New request via the website ({name})",
+        "packageField": "Package",
+        "noPackage": "Not chosen yet",
+        "noMessage": "No comments",
+        "whatsappRequest": "Hello BenBuilds Solutions, I would like to make a request.\n\nName: {name}\nEmail: {email}\nPhone: {phone}\nPackage: {package}\nWishes: {message}",
+        "previewNote": "This is the editor preview: the request was not actually sent."
+      },
+      "mail": {
+        "title": "Confirmation email preview",
+        "description": "You receive this email automatically after sending your request.",
+        "to": "To",
+        "notFilled": "(not filled in yet)",
+        "close": "Close",
+        "body": "Dear {name},\n\nThank you for your request to BenBuilds Solutions. We have received your message.\n\nYour request:\n- Name: {name}\n- Email address: {email}\n- Phone number: {phone}\n- Package: {package}\n- Wishes: {message}\n\nWe will contact you personally within 24 hours.\n\nKind regards,\nBenBuilds Solutions\nThe digital foundation for your success"
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "more": "Question not listed?",
+        "moreLink": "Send us a WhatsApp message"
+      },
+      "footer": {
+        "nav": "On this site",
+        "contact": "Contact",
+        "rights": "© {year} {name}",
+        "switchTo": "Nederlands"
+      },
+      "settings": {
+        "title": "Settings",
+        "mode": "Appearance",
+        "modes": {
+          "dark": "Dark",
+          "light": "Light",
+          "system": "System"
+        },
+        "accent": "Colour",
+        "accents": {
+          "midnight": "Midnight",
+          "emerald": "Emerald",
+          "ocean": "Ocean",
+          "amber": "Amber"
+        },
+        "size": "Text size",
+        "sizes": [
+          "Normal",
+          "Larger",
+          "Largest"
+        ],
+        "language": "Language",
+        "done": "Done"
+      },
+      "fab": "Send a WhatsApp message",
+      "whatsappText": "Hello BenBuilds Solutions, I have a question about your packages."
+    }
+  }
+}

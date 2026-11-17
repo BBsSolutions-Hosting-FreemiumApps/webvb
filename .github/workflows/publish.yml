@@ -1,7 +1,7 @@
 name: Website publiceren
 
-# Bij elke push naar de hoofdbranch: testen, bouwen en de map site/
-# publiceren op GitHub Pages. Werkt ook als de hoofdbranch later een
+# Bij elke push naar de hoofdbranch: testen, de site bouwen uit inhoud.json
+# en de map site/ publiceren op GitHub Pages. Werkt ook als de hoofdbranch later een
 # andere naam krijgt (bijvoorbeeld main).
 # Acties staan vast op een commit-hash: dat eist de organisatie.
 on:
@@ -28,11 +28,10 @@ jobs:
         with:
           node-version: 22
 
+      # Bouwt de pagina's uit inhoud.json. Klopt de inhoud niet, dan stopt het
+      # hier met een duidelijke melding en blijft de huidige site online.
       - name: Bouwen
         run: npm run build
-
-      - name: Controleren dat site/ bijgewerkt in de repo staat
-        run: git diff --exit-code -- site
 
       - name: Testen
         run: npm test

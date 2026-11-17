@@ -1,12 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { catalog, defaultSelection } from '../src/content/catalog.js';
-import { site } from '../src/content/site.js';
+import { readFileSync } from 'node:fs';
+
 import { calculateQuote, describeQuote } from '../site/assets/js/quote.js';
 import { formatMoney } from '../site/assets/js/money.js';
 import { stackRows, unitsFor, drawingMarkup } from '../site/assets/js/drawing.js';
-import { copy } from '../src/content/copy.js';
+
+const content = JSON.parse(readFileSync(new URL('../inhoud.json', import.meta.url), 'utf8'));
+const { site, catalog, copy } = content;
+const { defaultSelection } = catalog;
 
 const CAP = site.priceCap;
 const quote = (selection) => calculateQuote(selection, catalog, CAP);
