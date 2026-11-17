@@ -1,0 +1,33 @@
+/** ConfirmDialog — korte vraag met een waarschuwingsicoon bij destructieve acties. */
+
+.confirm-dialog {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.confirm-dialog__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.confirm-dialog__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.confirm-dialog__message {
+  min-width: 0;
+  padding-top: var(--space-1);
+  color: var(--text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
