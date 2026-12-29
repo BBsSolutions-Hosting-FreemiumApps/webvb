@@ -4,6 +4,9 @@ Nieuwe versie van [bbss.to](https://bbss.to): dezelfde inhoud, pakketten en
 prijsregels, maar als snelle statische site die overal te hosten is. Met een
 Nederlandse en Engelse pagina, de pakketcalculator en het aanvraagformulier.
 
+![Preview](preview.png)
+
+
 Alle inhoud staat in `inhoud.json` en is te bewerken in de editor op
 `/bewerk/`. GitHub bouwt en publiceert de site automatisch; er is geen server,
 database of WordPress nodig.
